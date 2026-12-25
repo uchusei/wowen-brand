@@ -22,6 +22,7 @@ const paginationConsumerSources = await Promise.all([
   "calendar-page.tsx",
   "email-signature-page.tsx",
   "icons-page.tsx",
+  "imagery-page.tsx",
   "inputs-page.tsx",
   "loading-dots-page.tsx",
   "repository-graphics-page.tsx",
@@ -420,7 +421,7 @@ try {
           heading: "Foundations",
           labels: ["Introduction", "Logotypes", "Colors", "Typography", "Slogans", "Spacing and grid", "Radius and materials"],
         },
-        { heading: "Graphics", labels: ["Icons"] },
+        { heading: "Graphics", labels: ["Icons", "Imagery"] },
         { heading: "Applications", labels: ["Email signature", "Avatar", "Social media", "Repository graphics"] },
       ];
       if (JSON.stringify(result.sidebarGroups.slice(0, 3)) !== JSON.stringify(expectedBaseSidebarGroups)) {

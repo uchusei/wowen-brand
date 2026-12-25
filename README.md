@@ -88,12 +88,16 @@ its layout and `lib/svg-text.ts` for its text. Post sizes are set in
 `lib/social-post-formats.ts` and the templates in `lib/social-post.ts`. The logotypes to
 choose from are listed in `lib/logotypes.ts`.
 
+The grain and contrast of WOWEN photos are set in `lib/photo-style.ts`, which Imagery and
+Social media share. Avatars never have grain.
+
 ## Asset sources
 
 Approved source assets live under `brand-assets/`, grouped by purpose:
 
 - `logos/` contains the current, legacy, and WOWEN Tech SVG masters.
 - `avatar/` contains the editable profile-picture source.
+- `imagery/` contains the example photo on the Imagery page: The Blue Marble by NASA, in the public domain.
 - `repo-images/` contains the editable repository-graphics templates.
 - `slogans/` contains the approved slogan artwork.
 - `favicons/` contains the generated browser and device icon package.

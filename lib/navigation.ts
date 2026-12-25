@@ -114,6 +114,14 @@ export const navigationGroups: readonly NavigationGroup[] = [
           { id: "library", label: "Library" },
         ],
       },
+      {
+        label: "Imagery",
+        href: "/imagery/",
+        sections: [
+          { id: "photo-editor", label: "Photo editor" },
+          { id: "values", label: "Values" },
+        ],
+      },
     ],
   },
   {

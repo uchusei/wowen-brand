@@ -1,13 +1,10 @@
 import type { MetadataRoute } from "next";
-import { publishedPages } from "@/lib/navigation";
+import { homeHref, publishedPages } from "@/lib/navigation";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+/** The first page is also the start page, and is listed under that address. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publishedPages.map(({ href }, index) => ({
-    url: `${siteUrl}${href}`,
-    changeFrequency: "monthly",
-    priority: index === 0 ? 1 : 0.8,
-  }));
+  return publishedPages.map(({ href }, index) => ({ url: `${siteUrl}${index === 0 ? homeHref : href}` }));
 }

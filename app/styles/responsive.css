@@ -154,6 +154,11 @@
     padding: var(--wowen-space-3);
   }
 
+  .spec-table-even th,
+  .spec-table-even td {
+    padding-inline: var(--wowen-space-2);
+  }
+
   .calendar-comparison {
     align-items: center;
     flex-direction: column;

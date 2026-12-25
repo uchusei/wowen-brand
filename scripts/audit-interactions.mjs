@@ -87,7 +87,8 @@ const checks = {
     assert.equal(await page.locator('.sidebar-link[aria-current="page"]').textContent(), "Introduction");
     await page.reload();
     assert.equal(await page.locator("h1").textContent(), "Introduction");
-    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `${siteUrl}/introduction/`);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `${siteUrl}/`);
+    assert.equal(await page.title(), "WOWEN® – Brand Guidelines");
   }),
 
   "search works from the keyboard": () => withPage({ path: "/logotypes/" }, async (page) => {
@@ -608,6 +609,67 @@ const checks = {
       assert.equal(texts[0].text.split(" ").length, Math.floor(words / 3) * 3, "no word is left out");
     }
   }),
+
+  "photos and posts get grain and contrast only where they are chosen": async () => {
+    const read = async (file, area) => {
+      // Statistics are always for the whole file, so the area has to be a file of its own.
+      const { channels } = await sharp(await sharp(file).removeAlpha().extract(area).png().toBuffer()).stats();
+      return { deviation: Math.max(...channels.map(({ stdev }) => stdev)), mean: channels.reduce((sum, { mean }) => sum + mean, 0) / channels.length };
+    };
+    const saver = (page) => async (name) => {
+      const event = page.waitForEvent("download");
+      await page.getByRole("button", { name }).click();
+      const download = await event;
+      return { file: await readFile(await download.path()), name: download.suggestedFilename() };
+    };
+    await withPage({ path: "/imagery/", acceptDownloads: true }, async (page) => {
+      const save = saver(page);
+      const set = (label, isOn) => page.getByLabel(label, { exact: true }).setChecked(isOn, { force: true });
+      const space = { left: 10, top: 10, width: 80, height: 80 };
+      const styled = await save("Download photo");
+      assert.equal(styled.name, "wowen-photo.jpg");
+      const grainy = await read(styled.file, space);
+      assert.ok(grainy.deviation > 12 && grainy.mean > 38 && grainy.mean < 55, `grain on a soft black: ${JSON.stringify(grainy)}`);
+      await set("Grain", false);
+      const contrast = await read((await save("Download photo")).file, space);
+      assert.ok(contrast.deviation < 3 && Math.abs(contrast.mean - 30) < 3, `a soft black: ${JSON.stringify(contrast)}`);
+      await set("Contrast", false);
+      assert.ok((await read((await save("Download photo")).file, space)).mean < 12, "the photo as it was");
+
+      await set("Grain", true);
+      const cutOut = await sharp({ create: { width: 200, height: 200, channels: 4, background: "#00000000" } })
+        .composite([{ input: { create: { width: 100, height: 100, channels: 4, background: "#808080" } }, left: 50, top: 50 }]).png().toBuffer();
+      await page.locator('input[type="file"]').setInputFiles({ name: "cut-out.png", mimeType: "image/png", buffer: cutOut });
+      await page.getByText("200 × 200").waitFor();
+      const png = await save("Download photo");
+      assert.equal(png.name, "wowen-photo.png");
+      assert.equal((await sharp(png.file).ensureAlpha().raw().toBuffer())[3], 0, "a cut-out stays see-through");
+      await page.locator('input[type="file"]').setInputFiles(brokenImage);
+      await page.getByText("That image could not be read").waitFor();
+    });
+    await withPage({ path: "/social-media/", acceptDownloads: true }, async (page) => {
+      await page.locator(".artwork-preview img").waitFor();
+      const save = saver(page);
+      const corner = { left: 900, top: 20, width: 80, height: 80 };
+      assert.equal((await read((await save("Download PNG")).file, corner)).deviation, 0, "posts have no grain from the start");
+      assert.equal(await page.getByLabel("Contrast", { exact: true }).count(), 0, "contrast is for photos");
+      assert.equal(await page.getByRole("group", { name: "Effects" }).count(), 1);
+      await page.getByLabel("Grain", { exact: true }).check({ force: true });
+      const { file } = await save("Download PNG");
+      assert.ok((await read(file, corner)).deviation > 12);
+      const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      let whitePixels = 0;
+      for (let index = 0; index < data.length; index += info.channels) if (data[index] === 255 && data[index + 1] === 255 && data[index + 2] === 255) whitePixels += 1;
+      assert.ok(whitePixels > 20_000, `text stays clean on top of the grain: ${whitePixels}`);
+      for (const template of ["Poster", "Photo", "Slogan"]) {
+        await page.getByRole("radio", { name: template }).check({ force: true });
+        assert.ok((await read((await save("Download PNG")).file, corner)).deviation > 12, `${template} has grain`);
+      }
+    });
+    await withPage({ path: "/avatar/" }, async (page) => {
+      assert.equal(await page.getByText(/grain/i).count(), 0, "avatars never have grain");
+    });
+  },
 
   "the calendar follows today's date and the keyboard": () => withPage({ path: "/calendar/", now: "2027-01-30T12:00:00" }, async (page) => {
     const calendar = page.locator("section:has(#default)");

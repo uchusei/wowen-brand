@@ -1,3 +1,5 @@
+import { createCanvas, largestSide, loadImage } from "./canvas";
+
 /** "contain" shows the whole portrait. "cover" fills the circle, for portraits that are cut off by their own edge. */
 export type AvatarFit = "contain" | "cover";
 
@@ -7,22 +9,6 @@ export const defaultAvatarFit: AvatarFit = "contain";
 
 const sampleSize = 256;
 const visibleAlpha = 24;
-
-async function loadImage(source: string) {
-  const image = new Image();
-  image.src = source;
-  await image.decode();
-  return image;
-}
-
-function createCanvas(width: number, height: number) {
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) throw new Error("The browser cannot read the picture");
-  return { canvas, context };
-}
 
 async function readPixels(source: string) {
   const image = await loadImage(source);
@@ -60,8 +46,6 @@ export async function isCutOut(source: string) {
   const { width, isVisible } = await readPixels(source);
   return !isVisible(0, 0) && !isVisible(width - 1, 0);
 }
-
-const largestSide = 2400;
 
 /** Draws a portrait in a square the way .avatar-preview img in the site's styles places it. */
 function drawPortrait(context: CanvasRenderingContext2D, image: HTMLImageElement, size: number, fit: AvatarFit) {
@@ -130,22 +114,4 @@ export async function flattenPortrait(source: string, background: string, fit: A
   context.fillRect(0, 0, size, size);
   drawPortrait(context, image, size, fit);
   return canvas.toDataURL("image/png");
-}
-
-/** The same picture in black and white, and no larger than a post needs. */
-export async function blackAndWhite(source: string, hasTransparency: boolean) {
-  const image = await loadImage(source);
-  const scale = Math.min(1, largestSide / Math.max(image.naturalWidth, image.naturalHeight));
-  const width = Math.max(1, Math.round(image.naturalWidth * scale));
-  const height = Math.max(1, Math.round(image.naturalHeight * scale));
-  const { canvas, context } = createCanvas(width, height);
-  context.drawImage(image, 0, 0, width, height);
-  const pixels = context.getImageData(0, 0, width, height);
-  const { data } = pixels;
-  for (let index = 0; index < data.length; index += 4) {
-    const light = 0.2126 * data[index] + 0.7152 * data[index + 1] + 0.0722 * data[index + 2];
-    data.fill(light, index, index + 3);
-  }
-  context.putImageData(pixels, 0, 0);
-  return hasTransparency ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.92);
 }

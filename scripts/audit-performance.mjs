@@ -43,6 +43,7 @@ const socialMedia = await routeMetrics("social-media");
 const spacingAndGrid = await routeMetrics("spacing-and-grid");
 const radiusAndMaterials = await routeMetrics("radius-and-materials");
 const repositoryGraphics = await routeMetrics("repository-graphics");
+const imagery = await routeMetrics("imagery");
 const inputs = await routeMetrics("inputs");
 const badgeAndPill = await routeMetrics("badge-and-pill");
 const banner = await routeMetrics("banner");
@@ -65,7 +66,7 @@ if (!icons.html.includes(`Show all`) || !icons.html.includes(`of ${iconCount} ic
 if (!logotypes.html.includes('loading="lazy"') || !logotypes.html.includes('fetchPriority="high"')) {
   throw new Error("Logotype images are missing eager/lazy loading priorities");
 }
-for (const [route, metrics] of Object.entries({ introduction, icons, logotypes, colors, typography, slogans, emailSignature, loadingDots, avatar, socialMedia, spacingAndGrid, radiusAndMaterials, repositoryGraphics, inputs, badgeAndPill, banner, breadcrumbs, button, calendar })) {
+for (const [route, metrics] of Object.entries({ introduction, icons, logotypes, colors, typography, slogans, emailSignature, loadingDots, avatar, socialMedia, spacingAndGrid, radiusAndMaterials, repositoryGraphics, imagery, inputs, badgeAndPill, banner, breadcrumbs, button, calendar })) {
   if (metrics.javaScriptBytes > budgets.routeJavaScriptBytes) {
     throw new Error(`${route} JavaScript exceeds ${budgets.routeJavaScriptBytes} bytes: ${metrics.javaScriptBytes}`);
   }

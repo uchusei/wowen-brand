@@ -1,4 +1,5 @@
 import type { PaletteColor } from "./palette.ts";
+import { grainOpacity } from "./photo-style.ts";
 import type { SocialPostFormat } from "./social-post-formats.ts";
 import { escapeXml, placeSvg, scaledHeight } from "./svg.ts";
 import { drawText, wrapLines } from "./svg-text.ts";
@@ -203,7 +204,7 @@ function cover(post: Post, fill: string) {
   return title.markup + labels(post, labelSize, x, title.bottom + (space - labelHeight), area.width).markup + mark;
 }
 
-function photoPost(post: Post, content: Extract<SocialPostContent, { template: "photo" }>) {
+function photoPost(post: Post, content: Extract<SocialPostContent, { template: "photo" }>, grain: string) {
   const { format } = post;
   const { height, isCover, margin, markWidth, width } = format;
   const inset = format.inset ?? margin;
@@ -218,13 +219,13 @@ function photoPost(post: Post, content: Extract<SocialPostContent, { template: "
     const area = isWide
       ? { x: margin, y: inset, width: width / 2 - margin * 1.5, height: height - inset * 2 }
       : { x: margin, y: photoArea.height + margin, width: width - margin * 2, height: height - photoArea.height - margin - inset };
-    return rectangle(photoArea, photoBackground) + picture(photo, photoArea) + statement(post, area);
+    return rectangle(photoArea, photoBackground) + picture(photo, photoArea) + grain + statement(post, area);
   }
 
   const onPhoto = { ...post, ink: { primary: white, secondary: "#D6D6D6", accent: signalGreen, mark: logotype.onDark } };
   if (isCover) {
     const pictureArea = { ...whole, width: photo.isCutOut ? width - margin * 2.5 - markWidth : width };
-    return picture(photo, pictureArea, "xMax") + shade("shade", whole, photo.isCutOut ? [0, 0] : [0.7, 0.5], "right") + cover(onPhoto, white);
+    return picture(photo, pictureArea, "xMax") + shade("shade", whole, photo.isCutOut ? [0, 0] : [0.7, 0.5], "right") + grain + cover(onPhoto, white);
   }
   const pictureArea = photo.isCutOut ? { x: isWide ? width * 0.4 : 0, y: height * 0.06, width: isWide ? width * 0.6 : width, height: height * 0.94 } : whole;
   const textArea = { x: margin, y: height * 0.45, width: width * (isWide ? 0.62 : 1) - margin * (isWide ? 1 : 2), height: height * 0.55 - inset };
@@ -234,19 +235,28 @@ function photoPost(post: Post, content: Extract<SocialPostContent, { template: "
   return picture(photo, pictureArea)
     + shade("shade", lower, [0, 0.9], "down")
     + (photo.isCutOut ? "" : shade("shade-top", upper, [0.45, 0], "down"))
+    + grain
     + placeSvg(mark, margin, inset, markWidth)
     + caption(onPhoto, textArea);
 }
 
-export function buildSocialPostSvg(format: SocialPostFormat, content: SocialPostContent, typeface: Typeface) {
+/** The square behind the approved slogans. The post has the same color, and grain has to lie between the two. */
+const sloganBackground = `<rect width="1200" height="1200" fill="${offWhite}"/>`;
+
+/** The grain is a picture as large as the post. It lies on the background and the photo, never on text or logotypes. */
+export function buildSocialPostSvg(format: SocialPostFormat, content: SocialPostContent, typeface: Typeface, grainSource = "") {
   const { height, isCover, margin, width } = format;
+  const grain = grainSource
+    ? `<image href="${grainSource}" width="${width}" height="${height}" preserveAspectRatio="none" opacity="${grainOpacity}"/>`
+    : "";
   const file = (label: string, background: string, layers: string) => (
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(label)}">${rectangle({ x: 0, y: 0, width, height }, background)}${layers}</svg>`
   );
 
   if (content.template === "slogan") {
     const size = Math.min(width, height);
-    return file(content.label, offWhite, placeSvg(content.artwork, (width - size) / 2, (height - size) / 2, size));
+    const artwork = content.artwork.replace(sloganBackground, "");
+    return file(content.label, offWhite, grain + placeSvg(artwork, (width - size) / 2, (height - size) / 2, size));
   }
 
   const { background, logotype, style, template } = content;
@@ -257,7 +267,7 @@ export function buildSocialPostSvg(format: SocialPostFormat, content: SocialPost
   const area = { x: margin, y: inset, width: width - margin * 2, height: height - inset * 2 };
   const label = [text.label, text.headline, text.detail].map((value) => value.trim()).filter(Boolean).join(". ") || "WOWEN";
 
-  if (template === "photo") return file(label, background.value, photoPost(post, content));
-  if (isCover) return file(label, background.value, cover(post, template === "poster" ? ink.accent : ink.primary));
-  return file(label, background.value, template === "poster" ? poster(post, area) : statement(post, area));
+  if (template === "photo") return file(label, background.value, photoPost(post, content, grain));
+  if (isCover) return file(label, background.value, grain + cover(post, template === "poster" ? ink.accent : ink.primary));
+  return file(label, background.value, grain + (template === "poster" ? poster(post, area) : statement(post, area)));
 }

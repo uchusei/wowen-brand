@@ -132,7 +132,7 @@ try {
     ) {
       throw new Error(`${viewport.name}: code typography and colors must use the verified WOWEN code tokens: ${JSON.stringify(result.codeStyle)}`);
     }
-    if (JSON.stringify(result.graphicsNavigation) !== JSON.stringify(["Icons"])) {
+    if (JSON.stringify(result.graphicsNavigation) !== JSON.stringify(["Icons", "Imagery"])) {
       throw new Error(`${viewport.name}: Icons must be grouped under Graphics: ${JSON.stringify(result.graphicsNavigation)}`);
     }
     if (

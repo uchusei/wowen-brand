@@ -112,8 +112,8 @@ try {
     if (result.clientWidth !== result.scrollWidth) {
       throw new Error(`${viewport.name}: horizontal overflow detected`);
     }
-    if (result.previousHref !== "/icons/" || result.nextHref !== "/avatar/") {
-      throw new Error(`${viewport.name}: application pagination must run from Icons to Avatar: ${JSON.stringify(result)}`);
+    if (result.previousHref !== "/imagery/" || result.nextHref !== "/avatar/") {
+      throw new Error(`${viewport.name}: application pagination must run from Imagery to Avatar: ${JSON.stringify(result)}`);
     }
     if (viewport.name === "desktop") {
       for (const [label, measured] of Object.entries({ builder: result.builder })) {

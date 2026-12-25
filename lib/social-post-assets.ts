@@ -1,16 +1,19 @@
 import { fetchDataUrl, fetchText } from "./browser-files";
 import { logotypes, type LogotypeId } from "./logotypes";
+import { grainPicture, styledPhoto } from "./photo-style";
 import { defaultPortrait } from "./portrait-image";
 import { slogans, type SloganId } from "./slogans";
-import { buildSocialPostSvg, type SocialPostLogotype } from "./social-post";
+import { buildSocialPostSvg, type SocialPostLogotype, type SocialPostPhoto } from "./social-post";
 import { loadTypeface, type Typeface } from "./typeface";
 
 /** Everything that draws a post. */
 export type SocialPostAssets = {
   buildSvg: typeof buildSocialPostSvg;
+  grainPicture: typeof grainPicture;
   logotypes: Record<LogotypeId, SocialPostLogotype>;
-  portrait: string;
+  portrait: SocialPostPhoto;
   slogans: Record<SloganId, string>;
+  styledPhoto: typeof styledPhoto;
   typeface: Typeface;
 };
 
@@ -38,5 +41,13 @@ export async function loadSocialPostAssets(): Promise<SocialPostAssets> {
     loadLogotypes(),
     loadSlogans(),
   ]);
-  return { buildSvg: buildSocialPostSvg, logotypes: loadedLogotypes, portrait, slogans: loadedSlogans, typeface };
+  return {
+    buildSvg: buildSocialPostSvg,
+    grainPicture,
+    logotypes: loadedLogotypes,
+    portrait: { source: portrait, isCutOut: true },
+    slogans: loadedSlogans,
+    styledPhoto,
+    typeface,
+  };
 }

@@ -3,6 +3,8 @@ import { siteName } from "./site";
 
 type PageMetadata = {
   title: string;
+  /** The whole browser title, where it is not the page title followed by the site name. */
+  fullTitle?: string;
   description: string;
   path: string;
 };
@@ -15,14 +17,13 @@ const socialImage = {
 };
 
 /** Next.js replaces nested metadata objects per route, so every page needs its complete social metadata. */
-export function pageMetadata({ title, description, path }: PageMetadata): Metadata {
-  const socialTitle = `${title} – ${siteName}`;
+export function pageMetadata({ title, fullTitle = `${title} – ${siteName}`, description, path }: PageMetadata): Metadata {
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: socialTitle,
+      title: fullTitle,
       description,
       url: path,
       siteName,
@@ -32,7 +33,7 @@ export function pageMetadata({ title, description, path }: PageMetadata): Metada
     },
     twitter: {
       card: "summary_large_image",
-      title: socialTitle,
+      title: fullTitle,
       description,
       images: [socialImage],
     },

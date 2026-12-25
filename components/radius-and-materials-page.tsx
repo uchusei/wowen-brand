@@ -1,7 +1,7 @@
 import { Check } from "@wowen/design-system/icons";
 import { radiusScale } from "@/lib/layout-tokens";
 import { stylesheetImport } from "@/lib/package";
-import { neutralScale } from "@/lib/palette";
+import { neutralColor } from "@/lib/palette";
 import { ComponentImplementation } from "./component-implementation";
 import { ComponentSection } from "./component-section";
 import { PageIntro } from "./page-intro";
@@ -37,9 +37,7 @@ const usageCode = `${stylesheetImport}
 }`;
 
 function neutral(label: string) {
-  const color = neutralScale.find((item) => item.label === label);
-  if (!color) throw new Error(`Unknown neutral color: ${label}`);
-  return `${label} · ${color.value}`;
+  return `${label} · ${neutralColor(label)}`;
 }
 
 /** Shapes that show one property each, named like the badges and buttons on their own pages. */

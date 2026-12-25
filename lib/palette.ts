@@ -32,6 +32,13 @@ export const neutralScale: readonly PaletteColor[] = [
   { label: "N900", token: "--wowen-neutral-900", value: "#171717", className: "color-fill-n900", theme: "dark" },
 ];
 
+/** The value of a neutral color, by its label. */
+export function neutralColor(label: string) {
+  const color = neutralScale.find((item) => item.label === label);
+  if (!color) throw new Error(`Unknown neutral color: ${label}`);
+  return color.value;
+}
+
 export const greenScale: readonly PaletteColor[] = [
   { label: "G700", token: "--wowen-green-700", value: "#91FF6A", className: "color-fill-g700" },
   { label: "G600", token: "--wowen-green-600", value: "#A2FF84", className: "color-fill-g600" },

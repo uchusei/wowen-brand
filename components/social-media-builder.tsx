@@ -16,7 +16,7 @@ import type {
   SocialPostTypeface,
 } from "@/lib/social-post";
 import type { SocialPostAssets } from "@/lib/social-post-assets";
-import { socialPostFormats } from "@/lib/social-post-formats";
+import { socialPostFormats, type SocialPostFormat } from "@/lib/social-post-formats";
 import { ArtworkTool, missingCharacters } from "./artwork-tool";
 import { FormSection } from "./form-section";
 import { ImageUpload } from "./image-upload";
@@ -25,7 +25,6 @@ import { useSvgPreview } from "./use-svg-preview";
 
 type Template = SocialPostContent["template"];
 type WrittenTemplate = Exclude<Template, "slogan">;
-type UploadedPhoto = { color: SocialPostPhoto; gray: SocialPostPhoto };
 
 type Draft = {
   template: Template;
@@ -37,8 +36,10 @@ type Draft = {
   style: Record<WrittenTemplate, SocialPostStyle>;
   layout: SocialPostLayout;
   /** Without an upload the approved WOWEN portrait is shown. */
-  photo: UploadedPhoto | null;
+  photo: SocialPostPhoto | null;
   isBlackAndWhite: boolean;
+  hasContrast: boolean;
+  hasGrain: boolean;
   sloganId: SloganId;
 };
 
@@ -81,6 +82,8 @@ const initialDraft: Draft = {
   layout: "full",
   photo: null,
   isBlackAndWhite: true,
+  hasContrast: false,
+  hasGrain: false,
   sloganId: "weaving-the-web",
 };
 
@@ -90,32 +93,54 @@ function findOrThrow<Item>(items: readonly Item[], matches: (item: Item) => bool
   return item;
 }
 
-function postContent(draft: Draft, assets: SocialPostAssets): SocialPostContent {
+/** The chosen photo with the chosen style. The WOWEN portrait is already black and white. */
+async function postPhoto(
+  { hasContrast, isBlackAndWhite, photo }: Pick<Draft, "hasContrast" | "isBlackAndWhite" | "photo">,
+  { portrait, styledPhoto }: SocialPostAssets,
+) {
+  const { isCutOut, source } = photo ?? portrait;
+  const style = { isBlackAndWhite: isBlackAndWhite && photo !== null, hasContrast, hasGrain: false };
+  return { isCutOut, source: await styledPhoto(source, style) };
+}
+
+function postContent(draft: Draft, assets: SocialPostAssets, photo: SocialPostPhoto): SocialPostContent {
   if (draft.template === "slogan") {
     return { template: "slogan", artwork: assets.slogans[draft.sloganId], label: findOrThrow(slogans, ({ id }) => id === draft.sloganId).text };
   }
   const background = findOrThrow(backgrounds, ({ label }) => label === draft.backgroundLabel);
   const post = { text: draft.text[draft.template], style: draft.style[draft.template], background, logotype: assets.logotypes[draft.logotypeId] };
   if (draft.template !== "photo") return { ...post, template: draft.template };
-  const uploaded = draft.photo && (draft.isBlackAndWhite ? draft.photo.gray : draft.photo.color);
-  return { ...post, template: "photo", layout: draft.layout, photo: uploaded ?? { source: assets.portrait, isCutOut: true } };
+  return { ...post, template: "photo", layout: draft.layout, photo };
 }
 
 function postFormat(draft: Draft) {
   return findOrThrow(socialPostFormats, ({ id }) => id === draft.formatId);
 }
 
-function buildSvg(draft: Draft, assets: SocialPostAssets) {
-  return assets.buildSvg(postFormat(draft), postContent(draft, assets), assets.typeface);
+function buildSvg(draft: Draft, assets: SocialPostAssets, photo: SocialPostPhoto, grain: string) {
+  return assets.buildSvg(postFormat(draft), postContent(draft, assets, photo), assets.typeface, grain);
+}
+
+function postGrain(hasGrain: boolean, { height, width }: SocialPostFormat, { grainPicture }: SocialPostAssets) {
+  return hasGrain ? grainPicture(width, height) : "";
 }
 
 export function SocialMediaBuilder() {
   const [draft, setDraft] = useState(initialDraft);
   const [assets, setAssets] = useState<SocialPostAssets | null>(null);
+  const [photo, setPhoto] = useState<SocialPostPhoto | null>(null);
   const [error, setError] = useState("");
   const deferredDraft = useDeferredValue(draft);
   const format = postFormat(draft);
-  const svg = useMemo(() => (assets ? buildSvg(deferredDraft, assets) : ""), [assets, deferredDraft]);
+  const shownFormat = postFormat(deferredDraft);
+  const grain = useMemo(
+    () => (assets ? postGrain(deferredDraft.hasGrain, shownFormat, assets) : ""),
+    [assets, deferredDraft.hasGrain, shownFormat],
+  );
+  const svg = useMemo(
+    () => (assets ? buildSvg(deferredDraft, assets, photo ?? assets.portrait, grain) : ""),
+    [assets, deferredDraft, grain, photo],
+  );
   const previewUrl = useSvgPreview(svg);
 
   useEffect(() => {
@@ -127,6 +152,17 @@ export function SocialMediaBuilder() {
     );
     return () => { isActive = false; };
   }, []);
+
+  const { hasContrast, isBlackAndWhite, photo: chosenPhoto } = draft;
+  useEffect(() => {
+    if (!assets) return;
+    let isActive = true;
+    postPhoto({ hasContrast, isBlackAndWhite, photo: chosenPhoto }, assets).then(
+      (styled) => { if (isActive) setPhoto(styled); },
+      () => { if (isActive) setError(imageFileError); },
+    );
+    return () => { isActive = false; };
+  }, [assets, chosenPhoto, hasContrast, isBlackAndWhite]);
 
   const update = (change: Partial<Draft>) => {
     setDraft((current) => ({ ...current, ...change }));
@@ -145,14 +181,8 @@ export function SocialMediaBuilder() {
   });
   const choosePhoto = async (file: File) => {
     try {
-      const [source, { blackAndWhite, isCutOut }] = await Promise.all([readImageFile(file), import("@/lib/portrait-image")]);
-      const hasTransparency = await isCutOut(source);
-      update({
-        photo: {
-          color: { source, isCutOut: hasTransparency },
-          gray: { source: await blackAndWhite(source, hasTransparency), isCutOut: hasTransparency },
-        },
-      });
+      const [source, { isCutOut }] = await Promise.all([readImageFile(file), import("@/lib/portrait-image")]);
+      update({ photo: { source, isCutOut: await isCutOut(source) } });
     } catch {
       setError(imageFileError);
     }
@@ -160,7 +190,7 @@ export function SocialMediaBuilder() {
   const download = async (type: "png" | "svg") => {
     if (!assets) return;
     try {
-      const file = buildSvg(draft, assets);
+      const file = buildSvg(draft, assets, await postPhoto(draft, assets), postGrain(draft.hasGrain, format, assets));
       const blob = type === "svg" ? svgBlob(file) : await renderPng(file, format.width, format.height);
       downloadBlob(blob, `wowen-${draft.template}-${format.id}.${type}`);
       setError("");
@@ -217,6 +247,13 @@ export function SocialMediaBuilder() {
           />
         </FormSection>
       ) : null}
+
+      <FormSection legend="Effects">
+        <Switch label="Grain" checked={draft.hasGrain} onChange={(event) => update({ hasGrain: event.target.checked })} />
+        {draft.template === "photo" ? (
+          <Switch label="Contrast" checked={draft.hasContrast} onChange={(event) => update({ hasContrast: event.target.checked })} />
+        ) : null}
+      </FormSection>
 
       {style ? (
         <FormSection legend="Typography">

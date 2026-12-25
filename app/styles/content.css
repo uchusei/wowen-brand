@@ -443,6 +443,7 @@
 .spec-table:not(.spec-table-even) tbody td:nth-child(3) { width: 30%; }
 
 /* Keeps the line height of the text style when a value wraps. */
+:where(.spec-table td) > code,
 :where(.spec-table td) > span {
   display: inline-block;
 }
@@ -450,6 +451,12 @@
 .theme-color-value {
   display: grid;
   gap: var(--wowen-space-0-5);
+}
+
+/* Short values wrap instead, so these tables never scroll sideways. */
+.spec-table-even {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .spec-table-even thead th:first-child,

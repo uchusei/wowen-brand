@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { DocsShell } from "@/components/docs-shell";
+import { neutralColor } from "@/lib/palette";
 import { siteName, siteUrl } from "@/lib/site";
 import "@wowen/design-system/styles.css";
 import "./site-tokens.css";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
   },
   manifest: "/site.webmanifest",
   icons: {
@@ -27,6 +29,14 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+};
+
+/** Colors the browser around the page like the page itself: --wowen-surface-secondary. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: neutralColor("N050") },
+    { media: "(prefers-color-scheme: dark)", color: neutralColor("N800") },
+  ],
 };
 
 // Runs before first paint. Storage access can throw, so it is read separately from the theme itself.

@@ -19,6 +19,8 @@ const sloganSource = resolve(root, "brand-assets", "slogans");
 const sloganDownloads = resolve(downloads, "slogans");
 const avatarSourceDirectory = resolve(root, "brand-assets", "avatar");
 const avatarDownloads = resolve(downloads, "avatar");
+const imagerySource = resolve(root, "brand-assets", "imagery");
+const imageryDownloads = resolve(downloads, "imagery");
 const repoImageSource = resolve(root, "brand-assets", "repo-images");
 const repoImageDownloads = resolve(downloads, "repo-images");
 const emailSignatureImage = "wowen-email-signature.png";
@@ -58,6 +60,7 @@ await rm(avatarDownloads, { recursive: true, force: true });
 await mkdir(avatarDownloads, { recursive: true });
 await rm(repoImageDownloads, { recursive: true, force: true });
 await mkdir(repoImageDownloads, { recursive: true });
+await mkdir(imageryDownloads, { recursive: true });
 await rm(iconDownloads, { recursive: true, force: true });
 await mkdir(iconDownloads, { recursive: true });
 
@@ -118,6 +121,8 @@ await writeFile(resolve(avatarDownloads, avatarSource), avatarSvg);
 const avatarSubjectMatch = avatarSvg.match(/<image[^>]+xlink:href="data:image\/(?:png|webp);base64,([^"]+)"/);
 if (!avatarSubjectMatch) throw new Error("The avatar template is missing its embedded transparent subject image.");
 await writeFile(resolve(avatarDownloads, "avatar-subject.webp"), Buffer.from(avatarSubjectMatch[1], "base64"));
+
+await copyFile(resolve(imagerySource, "blue-marble.jpg"), resolve(imageryDownloads, "blue-marble.jpg"));
 
 for (const file of repoImageFiles) {
   const sourcePath = resolve(repoImageSource, file);
