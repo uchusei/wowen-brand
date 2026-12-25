@@ -1,0 +1,6 @@
+/* Everything a WOWEN application needs: import "@wowen/design-system/styles.css" once, before its own styles. */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./typography.css";
+@import "./components.css";

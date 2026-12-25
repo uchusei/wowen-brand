@@ -1,0 +1,71 @@
+/* The ground every application stands on: page color, inherited type in controls, focus, and reduced motion. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--wowen-surface-secondary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "rlig" 1, "calt" 0, "ss11" 1;
+  font-synthesis: none;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--wowen-surface-secondary);
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+legend {
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--wowen-text-primary);
+  color: var(--wowen-surface-primary);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--wowen-shadow-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--wowen-duration-none) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--wowen-duration-none) !important;
+  }
+}

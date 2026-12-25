@@ -1,0 +1,460 @@
+/* What every guideline page is made of: intro, sections, logos, code, and type tables. */
+.doc-intro,
+.guideline-copy {
+  padding: var(--wowen-page-padding);
+  background: transparent;
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.page-intro-title {
+  margin: 0 0 var(--wowen-space-3);
+}
+
+.page-intro-copy {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.asset-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.guideline-copy {
+  grid-column: 1 / -1;
+}
+
+.heading-link {
+  display: inline-block;
+  margin-left: calc((var(--wowen-font-size-14) + var(--wowen-space-2)) * -1);
+  color: inherit;
+  outline: none;
+  text-decoration: none;
+}
+
+.heading-link:focus-visible {
+  box-shadow: none;
+}
+
+.heading-link-icon {
+  display: inline-flex;
+  width: var(--wowen-font-size-14);
+  height: var(--wowen-font-size-14);
+  flex: 0 0 var(--wowen-font-size-14);
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.heading-link-icon .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.heading-link:hover .heading-link-icon,
+.heading-link:focus .heading-link-icon,
+.heading-link[data-copied="true"] .heading-link-icon {
+  opacity: 1;
+}
+
+.section-heading-title {
+  display: flex;
+  align-items: center;
+  gap: var(--wowen-space-2);
+  margin: 0;
+}
+
+.section-copy {
+  max-width: 100%;
+  margin: var(--wowen-space-4) 0 0;
+  text-wrap: pretty;
+}
+
+.download-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wowen-space-2);
+  width: fit-content;
+  margin-top: var(--wowen-space-4);
+}
+
+.guideline-inset {
+  grid-column: 1 / -1;
+  padding: var(--wowen-page-padding);
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.asset-example-grid,
+.favicon-example-grid {
+  display: grid;
+  min-width: 0;
+  gap: var(--wowen-border-width);
+  background: var(--wowen-border);
+  box-shadow: var(--wowen-shadow-border);
+}
+
+.asset-example-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.asset-example-grid .logo-panel,
+.asset-example-grid .code-snippet,
+.favicon-example-grid .favicon-grid,
+.favicon-example-grid .favicon-platform-files,
+.favicon-example-grid .code-snippet {
+  border-bottom: 0;
+}
+
+.logo-panel {
+  position: relative;
+  display: flex;
+  height: var(--site-secondary-panel-height);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.asset-section-wide .logo-panel {
+  height: var(--site-primary-panel-height);
+  grid-column: 1 / -1;
+}
+
+.logo-panel-light {
+  background: var(--wowen-white);
+}
+
+.logo-panel-dark {
+  background: var(--wowen-black);
+}
+
+.panel-download {
+  position: absolute;
+  top: var(--wowen-space-4);
+  right: var(--wowen-space-4);
+}
+
+.logo-artwork {
+  width: min(var(--site-logo-lockup-width), 86%);
+  height: auto;
+}
+
+.logo-artwork-wordmark {
+  width: min(var(--site-logo-wordmark-width), 86%);
+}
+
+.logo-artwork-icon {
+  width: var(--site-logo-icon-size);
+  height: var(--site-logo-icon-size);
+}
+
+.logo-artwork-w-mark {
+  width: var(--site-logo-w-mark-width);
+}
+
+.code-snippet {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: var(--site-secondary-panel-height);
+  align-items: flex-start;
+  grid-column: 1 / -1;
+  padding: var(--wowen-page-padding);
+  background: var(--wowen-code-background);
+  box-shadow: 0 0 0 var(--wowen-border-width) var(--wowen-code-border);
+}
+
+.code-snippet pre {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  text-align: left;
+}
+
+.code-snippet code {
+  color: var(--wowen-code-foreground);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: var(--wowen-code-line-number-width) minmax(0, 1fr);
+  gap: var(--wowen-space-3);
+}
+
+.code-line-number {
+  color: var(--wowen-code-line-number);
+  text-align: right;
+  user-select: none;
+}
+
+.code-line-content {
+  min-width: 0;
+}
+
+.syntax-tag {
+  color: var(--wowen-code-tag);
+}
+
+.syntax-attribute {
+  color: var(--wowen-code-attribute);
+}
+
+.syntax-string {
+  color: var(--wowen-code-string);
+}
+
+.syntax-punctuation {
+  color: var(--wowen-code-punctuation);
+}
+
+.code-copy-button {
+  position: absolute;
+  top: var(--wowen-space-4);
+  right: var(--wowen-space-4);
+  display: flex;
+  width: var(--wowen-space-8);
+  height: var(--wowen-space-8);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--wowen-code-control-background);
+  border: 0;
+  border-radius: var(--wowen-radius-small);
+  box-shadow: 0 0 0 var(--wowen-border-width) var(--wowen-code-border);
+  color: var(--wowen-code-control-foreground);
+  cursor: pointer;
+}
+
+.code-copy-button:hover,
+.code-copy-button[data-copied="true"] {
+  background: var(--wowen-code-control-hover);
+  color: var(--wowen-code-foreground);
+}
+
+.code-copy-button:active {
+  transform: translateY(var(--wowen-border-width));
+}
+
+.favicon-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(var(--site-favicon-columns), minmax(0, 1fr));
+  grid-column: 1 / -1;
+  gap: var(--wowen-border-width);
+  background: var(--wowen-border);
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.favicon-asset {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: var(--site-favicon-cell-height);
+  grid-template-rows: minmax(0, 1fr) auto;
+  text-decoration: none;
+  transition: background-color var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.favicon-asset:hover {
+  background: var(--wowen-surface-tertiary);
+}
+
+.favicon-asset-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--wowen-space-6) var(--wowen-space-4) var(--wowen-space-4);
+}
+
+.favicon-asset-preview img {
+  width: var(--site-favicon-preview-size);
+  height: var(--site-favicon-preview-size);
+}
+
+.favicon-asset-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--wowen-space-3) var(--wowen-space-4);
+  border-top: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.favicon-asset-format {
+  color: var(--wowen-text-secondary);
+}
+
+.favicon-asset-download {
+  position: absolute;
+  top: var(--wowen-space-3);
+  right: var(--wowen-space-3);
+  color: var(--wowen-text-secondary);
+}
+
+.favicon-platform-files {
+  grid-column: 1 / -1;
+  background: var(--wowen-surface-primary);
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.favicon-platform-files h3 {
+  padding: var(--wowen-space-4);
+  margin: 0;
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.favicon-file-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wowen-border-width);
+  background: var(--wowen-border);
+}
+
+.favicon-file-row {
+  display: flex;
+  min-width: 0;
+  min-height: var(--site-file-row-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wowen-space-4);
+  padding: var(--wowen-space-3) var(--wowen-space-4);
+  background: var(--wowen-surface-primary);
+  color: var(--wowen-text-primary);
+  text-decoration: none;
+  transition: background-color var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.favicon-file-row:hover {
+  background: var(--wowen-surface-tertiary);
+}
+
+.favicon-file-row:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.favicon-file-copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--wowen-space-0-5);
+}
+
+.favicon-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.favicon-file-detail {
+  color: var(--wowen-text-secondary);
+}
+
+.usage-list {
+  display: grid;
+  gap: var(--wowen-space-3);
+  padding: 0;
+  margin: var(--wowen-space-4) 0 0;
+  list-style: none;
+}
+
+.usage-list li {
+  display: grid;
+  grid-template-columns: var(--wowen-space-4) minmax(0, 1fr);
+  gap: var(--wowen-space-2);
+}
+
+.usage-list li::before {
+  color: var(--wowen-text-tertiary);
+  content: "–";
+}
+
+.typeface-grid,
+.typography-code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wowen-border-width);
+  background: var(--wowen-border);
+  box-shadow: var(--wowen-shadow-border);
+}
+
+.typeface-card {
+  display: flex;
+  min-width: 0;
+  min-height: var(--site-secondary-panel-height);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--wowen-space-6);
+  background: var(--wowen-surface-primary);
+}
+
+.typeface-eyebrow {
+  text-transform: uppercase;
+}
+
+.typeface-sample {
+  margin: var(--wowen-space-5) 0;
+}
+
+.typeface-card > p:last-child {
+  margin: 0;
+}
+
+.typography-code-grid { background: var(--wowen-code-border); }
+
+.typography-code-grid .code-snippet {
+  grid-column: auto;
+  border-bottom: 0;
+}
+
+.typography-code-grid .code-snippet:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.spec-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.spec-table {
+  width: 100%;
+  min-width: var(--site-table-min-width);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: var(--wowen-space-4);
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.spec-table thead th {
+  text-transform: uppercase;
+}
+
+.spec-table:not(.spec-table-even) thead th:first-child,
+.spec-table:not(.spec-table-even) tbody th { width: 24%; }
+.spec-table:not(.spec-table-even) thead th:nth-child(3),
+.spec-table:not(.spec-table-even) tbody td:nth-child(3) { width: 30%; }
+
+/* Keeps the line height of the text style when a value wraps. */
+:where(.spec-table td) > span {
+  display: inline-block;
+}
+
+.theme-color-value {
+  display: grid;
+  gap: var(--wowen-space-0-5);
+}
+
+.spec-table-even thead th:first-child,
+.spec-table-even tbody th,
+.spec-table-even thead th:last-child,
+.spec-table-even tbody td:last-child {
+  width: 33.333%;
+}

@@ -1,0 +1,109 @@
+/* Frames around the component examples. The components themselves are styled in the package. */
+.inputs-demo-grid {
+  display: grid;
+  gap: var(--wowen-space-5);
+}
+
+.component-fieldset-footer-actions {
+  justify-content: flex-end;
+  border-top: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.form-example-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-example-wide {
+  grid-column: 1 / -1;
+}
+
+.selection-control-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wowen-space-8);
+  padding: var(--wowen-space-6);
+}
+
+.selection-control-group {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.selection-control-group legend {
+  margin-bottom: var(--wowen-space-3);
+}
+
+.selection-control-options {
+  display: grid;
+  gap: var(--wowen-space-3);
+}
+
+.stacked-code {
+  display: grid;
+  gap: var(--wowen-border-width);
+  background: var(--wowen-code-border);
+}
+
+.component-preview {
+  display: flex;
+  min-height: var(--site-component-preview-height);
+  align-items: center;
+  justify-content: center;
+  padding: var(--wowen-space-8);
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-dialog);
+}
+
+.badge-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--wowen-space-3);
+}
+
+.example-row {
+  flex-wrap: wrap;
+  gap: var(--wowen-space-3);
+}
+
+.example-stack {
+  display: grid;
+  gap: var(--wowen-space-4);
+}
+
+.example-start {
+  justify-content: flex-start;
+}
+
+.banner-stack {
+  display: grid;
+  width: 100%;
+  gap: var(--wowen-space-3);
+}
+
+.calendar-comparison {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--wowen-space-6);
+}
+
+@keyframes command-overlay-in {
+  from { opacity: 0; }
+  to { opacity: var(--wowen-opacity-overlay); }
+}
+
+@keyframes command-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(var(--wowen-scale-overlay));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}

@@ -1,0 +1,805 @@
+/* Styles for the components in src/. Rules that only the guideline website needs belong in app/styles. */
+
+/* A filled area. Add data-theme="light" or data-theme="dark" when its color may not follow the page. */
+.surface {
+  background: var(--wowen-surface-primary);
+  color: var(--wowen-text-primary);
+}
+
+/* Hidden on screen, available to screen readers and the keyboard. */
+.visually-hidden {
+  position: absolute;
+  width: var(--wowen-border-width);
+  height: var(--wowen-border-width);
+  padding: 0;
+  margin: calc(var(--wowen-border-width) * -1);
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.form-label {
+  margin: 0;
+}
+
+.form-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--wowen-space-2);
+}
+
+.form-control {
+  width: 100%;
+  height: var(--wowen-control-height-medium);
+  padding: 0 var(--wowen-space-3);
+  background: var(--wowen-surface-primary);
+  border: 0;
+  border-radius: var(--wowen-radius-small);
+  box-shadow: var(--wowen-shadow-border);
+  color: var(--wowen-text-primary);
+  outline: none;
+  transition: box-shadow var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.form-control::placeholder {
+  color: var(--wowen-text-tertiary);
+}
+
+.form-control:hover {
+  box-shadow: var(--wowen-shadow-border-strong);
+}
+
+.form-control:focus,
+.form-control:focus-visible {
+  box-shadow: var(--wowen-shadow-control-focus);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: var(--wowen-control-height-medium);
+  padding-block: var(--wowen-space-2);
+  resize: vertical;
+}
+
+.form-control:disabled {
+  background: var(--wowen-surface-tertiary);
+  color: var(--wowen-text-tertiary);
+  cursor: not-allowed;
+}
+
+.select-control,
+.input-prefix {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.select-control select {
+  padding-right: var(--wowen-space-8);
+  appearance: none;
+}
+
+.select-control > .icon {
+  position: absolute;
+  right: var(--wowen-space-3);
+  width: var(--wowen-space-4);
+  height: var(--wowen-space-4);
+  color: var(--wowen-text-primary);
+  pointer-events: none;
+}
+
+.select-control[data-open="true"] .form-control {
+  box-shadow: var(--wowen-shadow-control-focus);
+}
+
+.select-control[data-open="true"] > .icon {
+  rotate: var(--wowen-rotation-half-turn);
+}
+
+.select-list {
+  position: fixed;
+  max-height: var(--wowen-select-list-height);
+  padding: var(--wowen-space-1-5);
+  margin: 0;
+  inset: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--wowen-surface-primary);
+  border: 0;
+  border-radius: var(--wowen-radius-dialog);
+  box-shadow: var(--wowen-shadow-popover);
+  color: var(--wowen-text-primary);
+  list-style: none;
+  outline: none;
+}
+
+.select-option {
+  display: flex;
+  min-height: var(--wowen-control-height-medium);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wowen-space-2);
+  padding: var(--wowen-space-1) var(--wowen-space-2);
+  border-radius: var(--wowen-radius-small);
+  cursor: pointer;
+  scroll-margin-block: var(--wowen-space-1-5);
+  user-select: none;
+}
+
+.select-option[data-active="true"] {
+  background: var(--wowen-surface-tertiary);
+}
+
+.select-option[aria-disabled="true"] {
+  color: var(--wowen-text-tertiary);
+  cursor: not-allowed;
+}
+
+.input-prefix {
+  overflow: hidden;
+  min-height: var(--wowen-control-height-medium);
+  background: var(--wowen-surface-primary);
+  border: 0;
+  border-radius: var(--wowen-radius-small);
+  box-shadow: var(--wowen-shadow-border);
+}
+
+.input-prefix:focus-within {
+  border-color: transparent;
+  box-shadow: var(--wowen-shadow-control-focus);
+}
+
+.input-prefix > span {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  padding-inline: var(--wowen-space-3);
+  background: var(--wowen-surface-tertiary);
+  border-right: var(--wowen-border-width) solid var(--wowen-border);
+  color: var(--wowen-text-secondary);
+}
+
+.input-prefix .form-control {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.input-prefix .form-control:focus,
+.input-prefix .form-control:focus-visible {
+  outline: 0;
+}
+
+.control-checkbox,
+.control-radio,
+.control-switch {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: var(--wowen-space-2);
+  align-items: center;
+  color: var(--wowen-text-primary);
+  cursor: pointer;
+}
+
+.control-checkbox input,
+.control-radio input,
+.control-switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.control-indicator {
+  display: flex;
+  width: var(--wowen-space-4);
+  height: var(--wowen-space-4);
+  align-items: center;
+  justify-content: center;
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-text-tertiary);
+  border-radius: var(--wowen-radius-control);
+  flex: 0 0 var(--wowen-space-4);
+}
+
+.control-radio .control-indicator {
+  border-radius: var(--wowen-radius-pill);
+}
+
+.control-checkbox .control-indicator .icon {
+  width: var(--wowen-icon-size-small);
+  height: var(--wowen-icon-size-small);
+  opacity: 0;
+}
+
+.control-checkbox input:checked + .control-indicator {
+  background: var(--wowen-text-primary);
+  border-color: var(--wowen-text-primary);
+  color: var(--wowen-surface-primary);
+}
+
+.control-checkbox input:checked + .control-indicator .icon {
+  opacity: 1;
+}
+
+.control-radio input:checked + .control-indicator {
+  background: var(--wowen-surface-primary);
+  border-color: var(--wowen-text-primary);
+}
+
+.control-radio input:checked + .control-indicator::after {
+  width: var(--wowen-space-2);
+  height: var(--wowen-space-2);
+  background: var(--wowen-text-primary);
+  border-radius: var(--wowen-radius-pill);
+  content: "";
+}
+
+.control-checkbox input:focus-visible + .control-indicator,
+.control-radio input:focus-visible + .control-indicator,
+.control-switch input:focus-visible + .switch-track {
+  box-shadow: var(--wowen-shadow-control-focus);
+  outline: none;
+}
+
+.switch-track {
+  display: flex;
+  width: var(--wowen-switch-width);
+  height: var(--wowen-switch-height);
+  align-items: center;
+  padding: var(--wowen-border-width);
+  background: var(--wowen-text-tertiary);
+  border-radius: var(--wowen-radius-pill);
+  flex: 0 0 auto;
+  transition: background var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.switch-track > span {
+  width: var(--wowen-icon-size-small);
+  height: var(--wowen-icon-size-small);
+  background: var(--wowen-surface-primary);
+  border-radius: var(--wowen-radius-pill);
+  box-shadow: var(--wowen-shadow-small);
+  transition: transform var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.control-switch input:checked + .switch-track {
+  background: var(--wowen-text-primary);
+}
+
+.control-switch input:checked + .switch-track > span {
+  transform: translateX(calc(var(--wowen-switch-width) - var(--wowen-switch-height)));
+}
+
+.button-primary,
+.button-secondary,
+.button-tertiary {
+  position: relative;
+  display: inline-flex;
+  min-height: var(--wowen-control-height-medium);
+  align-items: center;
+  justify-content: center;
+  gap: var(--wowen-space-2);
+  padding-inline: var(--wowen-space-3);
+  border: var(--wowen-border-width) solid transparent;
+  border-radius: var(--wowen-radius-small);
+  color: var(--wowen-text-primary);
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+  transition: background-color var(--wowen-duration-fast) var(--wowen-easing-standard), opacity var(--wowen-duration-fast) var(--wowen-easing-standard), transform var(--wowen-duration-fast) var(--wowen-easing-standard);
+  white-space: nowrap;
+}
+
+.button-small {
+  min-height: var(--wowen-control-height-small);
+  padding-inline: var(--wowen-space-2-5);
+}
+
+.button-large {
+  min-height: var(--wowen-control-height-large);
+  padding-inline: var(--wowen-space-4);
+}
+
+.button-primary {
+  background: var(--wowen-text-primary);
+  color: var(--wowen-surface-primary);
+}
+
+.button-secondary {
+  background: var(--wowen-surface-primary);
+  border-color: var(--wowen-border);
+  box-shadow: var(--wowen-shadow-small);
+}
+
+.button-tertiary {
+  background: transparent;
+}
+
+.button-primary:hover:not(:disabled) { opacity: var(--wowen-opacity-muted); }
+.button-secondary:hover:not(:disabled),
+.button-tertiary:hover:not(:disabled),
+.button-tertiary[aria-pressed="true"] { background: var(--wowen-surface-tertiary); }
+
+.button-primary:active:not(:disabled),
+.button-secondary:active:not(:disabled),
+.button-tertiary:active:not(:disabled),
+.pill:active:not(:disabled) { transform: translateY(var(--wowen-border-width)); }
+
+/* A label that opens a file picker holds its input, so focus is on the input inside the button. */
+:is(.button-primary, .button-secondary, .button-tertiary):is(:focus-visible, :has(input:focus-visible)) {
+  box-shadow: var(--wowen-shadow-control-focus);
+}
+
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-tertiary:disabled,
+.pill:disabled {
+  cursor: not-allowed;
+  opacity: var(--wowen-opacity-disabled);
+}
+
+.button-icon-only {
+  width: var(--wowen-control-height-medium);
+  flex: 0 0 auto;
+  padding-inline: 0;
+}
+
+.button-small.button-icon-only { width: var(--wowen-control-height-small); }
+.button-large.button-icon-only { width: var(--wowen-control-height-large); }
+
+.button-primary .icon,
+.button-secondary .icon,
+.button-tertiary .icon {
+  width: var(--wowen-space-4);
+  height: var(--wowen-space-4);
+}
+
+.banner {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--wowen-space-4);
+  padding: var(--wowen-space-4);
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-small);
+}
+
+/* Fixed colors: use with data-theme="light" and data-theme="dark" so that the content keeps its contrast. */
+.banner-signal {
+  background: var(--wowen-green-100);
+  border-color: var(--wowen-green-300);
+  color: var(--wowen-neutral-900);
+}
+
+.banner-inverse {
+  background: var(--wowen-neutral-900);
+  border-color: var(--wowen-neutral-900);
+  color: var(--wowen-neutral-000);
+}
+
+.banner-message {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: var(--wowen-space-2);
+}
+
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--wowen-space-2);
+}
+
+.breadcrumbs {
+  min-width: 0;
+}
+
+/* A long path continues on the next line, so that no level is cut off while there is room. */
+.breadcrumbs ol {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wowen-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--wowen-space-2);
+}
+
+.breadcrumb-link,
+.breadcrumb-more {
+  overflow: hidden;
+  color: var(--wowen-text-secondary);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumb-link:hover {
+  color: var(--wowen-text-primary);
+}
+
+.breadcrumb-link:focus-visible {
+  border-radius: var(--wowen-radius-control);
+  box-shadow: var(--wowen-shadow-control-focus);
+  outline: none;
+}
+
+.breadcrumb-current {
+  overflow: hidden;
+  color: var(--wowen-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumb-separator {
+  width: var(--wowen-space-4);
+  height: var(--wowen-space-4);
+  color: var(--wowen-text-tertiary);
+  flex: 0 0 var(--wowen-space-4);
+}
+
+.breadcrumb-more {
+  display: inline-flex;
+  width: var(--wowen-control-height-small);
+  height: var(--wowen-control-height-small);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-small);
+}
+
+.badge,
+.pill {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wowen-space-1-5);
+  border: 0;
+  color: var(--wowen-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.badge {
+  min-height: var(--wowen-space-6);
+  padding-inline: var(--wowen-space-2);
+  border-radius: var(--wowen-radius-small);
+}
+
+.badge-small {
+  min-height: var(--wowen-space-5);
+  padding-inline: var(--wowen-space-1-5);
+}
+
+.badge-large {
+  min-height: var(--wowen-space-8);
+  padding-inline: var(--wowen-space-3);
+}
+
+.badge-neutral { background: var(--wowen-surface-tertiary); }
+.badge-outline { background: var(--wowen-surface-primary); border: var(--wowen-border-width) solid var(--wowen-border); }
+.badge-signal { background: var(--wowen-green-300); color: var(--wowen-neutral-900); }
+.badge-inverse { background: var(--wowen-text-primary); color: var(--wowen-surface-primary); }
+
+.badge .icon,
+.pill .icon {
+  width: var(--wowen-space-4);
+  height: var(--wowen-space-4);
+}
+
+.pill {
+  min-height: var(--wowen-space-8);
+  padding-inline: var(--wowen-space-3);
+  background: var(--wowen-surface-primary);
+  border-radius: var(--wowen-radius-pill);
+  box-shadow: var(--wowen-shadow-button);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--wowen-duration-fast) var(--wowen-easing-standard), transform var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.pill-icon-only {
+  width: var(--wowen-space-8);
+  flex: 0 0 auto;
+  padding-inline: 0;
+}
+
+.pill:hover:not(:disabled) { background: var(--wowen-surface-tertiary); }
+.pill:is(:focus-visible, :has(input:focus-visible)) { box-shadow: var(--wowen-shadow-control-focus); }
+.pill-signal { background: var(--wowen-green-300); color: var(--wowen-neutral-900); box-shadow: none; }
+.pill-signal:hover:not(:disabled) { background: var(--wowen-green-400); }
+
+.calendar-card {
+  --calendar-day-size: var(--wowen-calendar-day-size);
+  width: min(100%, var(--wowen-calendar-width));
+  padding: var(--wowen-space-5);
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-dialog);
+}
+
+/* Shown on the server, where the visitor's date is unknown. It has the same size as the finished calendar. */
+.calendar-pending {
+  visibility: hidden;
+}
+
+.calendar-card-small {
+  --calendar-day-size: var(--wowen-control-height-medium);
+  width: min(100%, var(--wowen-calendar-width-small));
+  padding: var(--wowen-space-4);
+}
+
+.calendar-range-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--wowen-border-width);
+  overflow: hidden;
+  margin-bottom: var(--wowen-space-4);
+  background: var(--wowen-border);
+  border-radius: var(--wowen-radius-small);
+  box-shadow: var(--wowen-shadow-border);
+}
+
+.calendar-range-value {
+  display: grid;
+  gap: var(--wowen-space-0-5);
+  min-width: 0;
+  padding: var(--wowen-space-2) var(--wowen-space-3);
+  background: var(--wowen-surface-primary);
+}
+
+.calendar-range-date {
+  overflow: hidden;
+  color: var(--wowen-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-range-clear {
+  padding-inline: var(--wowen-space-3);
+  background: var(--wowen-surface-primary);
+  border: 0;
+  color: var(--wowen-text-secondary);
+  cursor: pointer;
+}
+
+.calendar-range-clear:hover:not(:disabled) {
+  background: var(--wowen-surface-tertiary);
+  color: var(--wowen-text-primary);
+}
+
+.calendar-range-clear:focus-visible {
+  position: relative;
+  box-shadow: var(--wowen-shadow-control-focus);
+  outline: none;
+}
+
+.calendar-range-clear:disabled {
+  cursor: default;
+  opacity: var(--wowen-opacity-disabled);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wowen-space-4);
+  margin-bottom: var(--wowen-space-3);
+}
+
+.calendar-month-label {
+  margin: 0;
+}
+
+.calendar-navigation {
+  display: flex;
+}
+
+.calendar-navigation button:first-child {
+  border-radius: var(--wowen-radius-small) 0 0 var(--wowen-radius-small);
+}
+
+.calendar-navigation button:last-child {
+  margin-left: calc(var(--wowen-border-width) * -1);
+  border-radius: 0 var(--wowen-radius-small) var(--wowen-radius-small) 0;
+}
+
+/* The buttons overlap by one border, so the focused one has to be on top. */
+.calendar-navigation button:focus-visible {
+  z-index: 1;
+}
+
+.calendar-cell {
+  display: grid;
+  min-height: var(--calendar-day-size);
+}
+
+.calendar-weekdays,
+.calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays span {
+  display: flex;
+  height: var(--calendar-day-size);
+  align-items: center;
+  justify-content: center;
+  color: var(--wowen-text-tertiary);
+}
+
+.calendar-day {
+  display: flex;
+  width: var(--calendar-day-size);
+  height: var(--calendar-day-size);
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  background: transparent;
+  border: var(--wowen-border-width) solid transparent;
+  border-radius: var(--wowen-radius-small);
+  color: var(--wowen-text-primary);
+  cursor: pointer;
+}
+
+.calendar-card-range .calendar-day {
+  width: 100%;
+}
+
+.calendar-day:hover:not(:disabled) {
+  background: var(--wowen-surface-tertiary);
+}
+
+.calendar-day:focus-visible {
+  box-shadow: var(--wowen-shadow-control-focus);
+  outline: none;
+}
+
+.calendar-day-outside {
+  color: var(--wowen-text-tertiary);
+}
+
+.calendar-day-selected,
+.calendar-day-selected:hover:not(:disabled) {
+  background: var(--wowen-text-primary);
+  border-color: var(--wowen-text-primary);
+  color: var(--wowen-surface-primary);
+}
+
+.calendar-day-today:not(.calendar-day-selected) {
+  background: transparent;
+  border-color: var(--wowen-text-primary);
+  color: var(--wowen-text-primary);
+}
+
+.calendar-day-in-range,
+.calendar-day-in-range:hover:not(:disabled) {
+  background: var(--wowen-surface-tertiary);
+  color: var(--wowen-text-primary);
+  border-radius: 0;
+}
+
+.calendar-day:disabled {
+  color: var(--wowen-text-tertiary);
+  cursor: not-allowed;
+  opacity: var(--wowen-opacity-disabled);
+}
+
+.calendar-with-presets {
+  display: grid;
+  grid-template-columns: var(--wowen-calendar-presets-width) minmax(0, 1fr);
+  width: min(100%, calc(var(--wowen-calendar-width) + var(--wowen-calendar-presets-width)));
+  overflow: hidden;
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-dialog);
+}
+
+.calendar-with-presets .calendar-card {
+  width: 100%;
+  border: 0;
+  border-left: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: 0;
+}
+
+.calendar-presets {
+  display: grid;
+  align-content: start;
+  gap: var(--wowen-space-1);
+  padding: var(--wowen-space-4);
+}
+
+.calendar-presets button {
+  justify-content: flex-start;
+}
+
+@media (max-width: 37.5rem) {
+  .calendar-with-presets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-with-presets .calendar-card {
+    border-top: var(--wowen-border-width) solid var(--wowen-border);
+    border-left: 0;
+  }
+
+  .calendar-presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .calendar-presets button {
+    justify-content: center;
+    padding-inline: var(--wowen-space-2);
+  }
+
+  .calendar-card {
+    padding: var(--wowen-space-3);
+  }
+
+  .calendar-range-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .calendar-range-clear {
+    grid-column: 1 / -1;
+    min-height: var(--wowen-control-height-medium);
+  }
+
+  .calendar-day,
+  .calendar-weekdays span {
+    width: var(--wowen-control-height-medium);
+    height: var(--wowen-control-height-medium);
+  }
+}
+
+.loading-dots {
+  --loading-dot-size: var(--wowen-space-1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wowen-space-1);
+  color: inherit;
+}
+
+.loading-dots > span {
+  width: var(--loading-dot-size);
+  height: var(--loading-dot-size);
+  background: currentColor;
+  border-radius: var(--wowen-radius-pill);
+  animation: loading-dot-bounce var(--wowen-duration-loading-dot) infinite ease-in-out both;
+}
+
+.loading-dots > span:nth-child(1) { animation-delay: var(--wowen-delay-loading-dot-1); }
+.loading-dots > span:nth-child(2) { animation-delay: var(--wowen-delay-loading-dot-2); }
+
+@keyframes loading-dot-bounce {
+  0%, 20%, 100% { transform: translateY(0); }
+  10% { transform: translateY(calc(var(--loading-dot-size) * -1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-dots > span { animation: none; }
+}

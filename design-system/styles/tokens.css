@@ -1,0 +1,226 @@
+:root {
+  /* 1. Font families */
+  --wowen-font-sans: "Geist", "Geist Fallback", sans-serif;
+  --wowen-font-mono: "Geist Mono", monospace;
+
+  /* 2. Global states */
+  --wowen-opacity-overlay: 0.8;
+  --wowen-opacity-muted: 0.72;
+  --wowen-opacity-disabled: 0.48;
+
+  /* 3. Named brand colors */
+  --wowen-black: #171717;
+  --wowen-white: #ffffff;
+  --wowen-gray: #ebebeb;
+  --wowen-off-white: #fafafa;
+  --wowen-signal-green: #91ff6a;
+
+  /* 4. Neutral scale */
+  --wowen-neutral-000: #ffffff;
+  --wowen-neutral-050: #fafafa;
+  --wowen-neutral-100: #f5f5f5;
+  --wowen-neutral-200: #ebebeb;
+  --wowen-neutral-300: #d6d6d6;
+  --wowen-neutral-400: #a3a3a3;
+  --wowen-neutral-500: #737373;
+  --wowen-neutral-600: #525252;
+  --wowen-neutral-700: #333333;
+  --wowen-neutral-800: #242424;
+  --wowen-neutral-900: #171717;
+
+  /* 5. Signal Green scale */
+  --wowen-green-050: #fafafa;
+  --wowen-green-100: #edfce8;
+  --wowen-green-200: #dffdd6;
+  --wowen-green-300: #d1fec3;
+  --wowen-green-400: #c2ffaf;
+  --wowen-green-500: #b3ff9a;
+  --wowen-green-600: #a2ff84;
+  --wowen-green-700: #91ff6a;
+
+  /* 6. Syntax color primitives */
+  --wowen-syntax-violet-700: #6b3fd4;
+  --wowen-syntax-blue-700: #005ea8;
+  --wowen-syntax-berry-700: #a22f5d;
+  --wowen-syntax-violet-300: #bca7ff;
+  --wowen-syntax-blue-300: #79c8ff;
+  --wowen-syntax-berry-300: #ff9eb8;
+
+  /* 7. Spacing scale */
+  --wowen-space-0-5: 0.125rem;
+  --wowen-space-1: 0.25rem;
+  --wowen-space-1-5: 0.375rem;
+  --wowen-space-2: 0.5rem;
+  --wowen-space-2-5: 0.625rem;
+  --wowen-space-3: 0.75rem;
+  --wowen-space-3-5: 0.875rem;
+  --wowen-space-4: 1rem;
+  --wowen-space-5: 1.25rem;
+  --wowen-space-6: 1.5rem;
+  --wowen-space-8: 2rem;
+
+  /* 8. Page layout. The padding is smaller on small screens, see the end of this file. */
+  --wowen-page-width: 76.25rem;
+  --wowen-sidebar-width: 16.25rem;
+  --wowen-content-width: 60rem;
+  --wowen-page-padding: 3rem;
+
+  /* 9. Shape and sizes */
+  --wowen-radius-control: 0.25rem;
+  --wowen-radius-small: 0.375rem;
+  --wowen-radius-dialog: 0.75rem;
+  --wowen-radius-pill: 2147483647px;
+  --wowen-border-width: 0.0625rem;
+  --wowen-control-height-small: 2rem;
+  --wowen-control-height-medium: 2.25rem;
+  --wowen-control-height-large: 2.5rem;
+  --wowen-icon-size-small: 0.75rem;
+  --wowen-icon-size: 1rem;
+  --wowen-select-list-height: 18rem;
+  --wowen-switch-width: 1.75rem;
+  --wowen-switch-height: 0.875rem;
+  --wowen-code-line-number-width: 2rem;
+  --wowen-calendar-width: 24rem;
+  --wowen-calendar-width-small: 20rem;
+  --wowen-calendar-presets-width: 9rem;
+  --wowen-calendar-day-size: 2.75rem;
+
+  /* 10. Typography */
+  --wowen-font-size-12: 0.75rem;
+  --wowen-font-size-13: 0.8125rem;
+  --wowen-font-size-14: 0.875rem;
+  --wowen-font-size-16: 1rem;
+  --wowen-font-size-18: 1.125rem;
+  --wowen-font-size-20: 1.25rem;
+  --wowen-font-size-24: 1.5rem;
+  --wowen-font-size-32: 2rem;
+  --wowen-font-size-40: 2.5rem;
+  --wowen-font-size-48: 3rem;
+  --wowen-font-size-56: 3.5rem;
+  --wowen-font-size-64: 4rem;
+  --wowen-font-size-72: 4.5rem;
+  --wowen-line-height-16: 1rem;
+  --wowen-line-height-18: 1.125rem;
+  --wowen-line-height-20: 1.25rem;
+  --wowen-line-height-24: 1.5rem;
+  --wowen-line-height-26: 1.625rem;
+  --wowen-line-height-28: 1.75rem;
+  --wowen-line-height-32: 2rem;
+  --wowen-line-height-36: 2.25rem;
+  --wowen-line-height-40: 2.5rem;
+  --wowen-line-height-48: 3rem;
+  --wowen-line-height-56: 3.5rem;
+  --wowen-line-height-64: 4rem;
+  --wowen-line-height-72: 4.5rem;
+  --wowen-font-weight-regular: 400;
+  --wowen-font-weight-medium: 500;
+  --wowen-font-weight-strong: 550;
+  --wowen-font-weight-semibold: 600;
+  --wowen-letter-spacing-heading: 0rem;
+
+  /* 11. Motion */
+  --wowen-duration-fast: 150ms;
+  --wowen-duration-overlay: 300ms;
+  --wowen-duration-none: 0.01ms;
+  --wowen-duration-loading-dot: 1.4s;
+  --wowen-delay-loading-dot-1: -0.32s;
+  --wowen-delay-loading-dot-2: -0.16s;
+  --wowen-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --wowen-easing-overlay: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  --wowen-scale-overlay: 0.96;
+  --wowen-rotation-half-turn: 180deg;
+}
+
+/*
+ * Color roles. Use these in interfaces, never the scales above.
+ *
+ * The theme is set with data-theme="light" or data-theme="dark" on the html element. The same attribute
+ * on any other element gives a surface with a fixed color its own theme, including everything inside it.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --wowen-surface-primary: var(--wowen-neutral-000);
+  --wowen-surface-secondary: var(--wowen-neutral-050);
+  --wowen-surface-tertiary: var(--wowen-neutral-100);
+  --wowen-text-primary: var(--wowen-neutral-900);
+  --wowen-text-secondary: var(--wowen-neutral-600);
+  --wowen-text-tertiary: var(--wowen-neutral-500);
+  --wowen-border: var(--wowen-neutral-200);
+  --wowen-border-strong: var(--wowen-neutral-300);
+  --wowen-focus: var(--wowen-neutral-900);
+  --wowen-shadow-color: var(--wowen-neutral-200);
+  --wowen-shadow-color-strong: var(--wowen-neutral-300);
+  --wowen-focus-ring-strength: 16%;
+
+  --wowen-code-background: var(--wowen-neutral-000);
+  --wowen-code-border: var(--wowen-neutral-200);
+  --wowen-code-foreground: var(--wowen-neutral-900);
+  --wowen-code-tag: var(--wowen-syntax-violet-700);
+  --wowen-code-attribute: var(--wowen-syntax-blue-700);
+  --wowen-code-string: var(--wowen-syntax-berry-700);
+  --wowen-code-punctuation: var(--wowen-neutral-500);
+  --wowen-code-line-number: var(--wowen-neutral-500);
+  --wowen-code-control-background: var(--wowen-neutral-050);
+  --wowen-code-control-foreground: var(--wowen-neutral-900);
+  --wowen-code-control-hover: var(--wowen-neutral-100);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --wowen-surface-primary: var(--wowen-neutral-900);
+  --wowen-surface-secondary: var(--wowen-neutral-800);
+  --wowen-surface-tertiary: var(--wowen-neutral-700);
+  --wowen-text-primary: var(--wowen-neutral-000);
+  --wowen-text-secondary: var(--wowen-neutral-300);
+  --wowen-text-tertiary: var(--wowen-neutral-400);
+  --wowen-border: var(--wowen-neutral-700);
+  --wowen-border-strong: var(--wowen-neutral-600);
+  --wowen-focus: var(--wowen-neutral-000);
+  --wowen-shadow-color: var(--wowen-neutral-900);
+  --wowen-shadow-color-strong: var(--wowen-neutral-900);
+  --wowen-focus-ring-strength: 24%;
+
+  --wowen-code-background: var(--wowen-neutral-900);
+  --wowen-code-border: var(--wowen-neutral-700);
+  --wowen-code-foreground: var(--wowen-neutral-000);
+  --wowen-code-tag: var(--wowen-syntax-violet-300);
+  --wowen-code-attribute: var(--wowen-syntax-blue-300);
+  --wowen-code-string: var(--wowen-syntax-berry-300);
+  --wowen-code-punctuation: var(--wowen-neutral-400);
+  --wowen-code-line-number: var(--wowen-neutral-400);
+  --wowen-code-control-background: var(--wowen-neutral-800);
+  --wowen-code-control-foreground: var(--wowen-neutral-100);
+  --wowen-code-control-hover: var(--wowen-neutral-700);
+}
+
+/* Elevation and focus. Declared for every theme, because a shadow takes its colors from where it is declared. */
+:root,
+[data-theme] {
+  --wowen-shadow-border: 0 0 0 1px var(--wowen-border);
+  --wowen-shadow-border-strong: 0 0 0 1px var(--wowen-border-strong);
+  --wowen-shadow-border-inset: inset 0 0 0 1px var(--wowen-border);
+  --wowen-shadow-small: 0 1px 2px var(--wowen-shadow-color);
+  --wowen-shadow-button: var(--wowen-shadow-border), var(--wowen-shadow-small);
+  --wowen-shadow-popover: var(--wowen-shadow-border), 0 8px 16px -4px var(--wowen-shadow-color);
+  --wowen-shadow-modal:
+    var(--wowen-shadow-border),
+    0 8px 16px -4px var(--wowen-shadow-color),
+    0 24px 32px -8px var(--wowen-shadow-color-strong);
+  --wowen-shadow-focus: 0 0 0 2px var(--wowen-surface-primary), 0 0 0 4px var(--wowen-focus);
+  --wowen-shadow-control-focus:
+    0 0 0 1px color-mix(in srgb, var(--wowen-text-primary) 34%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--wowen-text-primary) var(--wowen-focus-ring-strength), transparent);
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --wowen-page-padding: 2.5rem;
+  }
+}
+
+@media (max-width: 37.5rem) {
+  :root {
+    --wowen-page-padding: 1.5rem;
+  }
+}

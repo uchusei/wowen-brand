@@ -1,0 +1,8 @@
+/* Layout of this website. Everything that other applications share is in the design-system package. */
+@import "./styles/shell.css";
+@import "./styles/content.css";
+@import "./styles/foundations.css";
+@import "./styles/dialogs.css";
+@import "./styles/tools.css";
+@import "./styles/component-pages.css";
+@import "./styles/responsive.css";

@@ -1,0 +1,287 @@
+/* Smaller screens and reduced motion. Last, so that it can change everything above. */
+@media (max-width: 79.9375rem) {
+  .topbar-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .brand-link {
+    border-right: 0;
+  }
+
+  .search-trigger {
+    width: var(--wowen-control-height-small);
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--wowen-radius-pill);
+    box-shadow: var(--wowen-shadow-button);
+  }
+
+  .search-trigger-icon {
+    display: block;
+  }
+
+  .search-trigger-label,
+  .search-trigger kbd,
+  .topbar-tools .theme-switcher {
+    display: none;
+  }
+
+  .topbar-tools {
+    gap: var(--wowen-space-3);
+  }
+
+  .docs-layout {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .doc-content {
+    width: min(100%, var(--wowen-content-width));
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 80rem) {
+  .topbar .menu-trigger {
+    display: none;
+  }
+}
+
+@media (max-width: 60rem) {
+  .primary-color-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .scale-usage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .semantic-color-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .typeface-grid,
+  .typography-code-grid,
+  .email-signature-builder,
+  .avatar-builder,
+  .artwork-tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artwork-result {
+    position: static;
+  }
+
+  .format-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .selection-control-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wowen-space-6);
+  }
+
+  .avatar-controls,
+  .avatar-result {
+    align-items: center;
+  }
+}
+
+@media (max-width: 37.5rem) {
+  /* The navigation moves into a menu at the top. */
+  .page-layout-example {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-layout-content {
+    border-top: var(--wowen-border-width) solid var(--wowen-border);
+    border-left: 0;
+  }
+
+  .topbar-inner {
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .brand-link {
+    gap: var(--wowen-space-3);
+    padding-left: var(--wowen-space-4);
+  }
+
+  .topbar-tools {
+    padding-inline: var(--wowen-space-3);
+  }
+
+  .doc-content {
+    width: auto;
+    margin-inline: var(--wowen-space-4);
+  }
+
+  .slogan-card-copy {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--wowen-space-4);
+  }
+
+  .component-fieldset-header,
+  .component-fieldset-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-example-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-example-wide {
+    grid-column: 1;
+  }
+
+  .artwork-result .component-fieldset-header {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .artwork-preview {
+    padding: var(--wowen-space-3);
+  }
+
+  .component-preview {
+    padding: var(--wowen-space-3);
+  }
+
+  .calendar-comparison {
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .asset-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .asset-example-grid,
+  .favicon-example-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guideline-copy,
+  .asset-section-wide .logo-panel {
+    grid-column: 1;
+  }
+
+  .logo-panel,
+  .asset-section-wide .logo-panel {
+    height: var(--site-mobile-panel-height);
+  }
+
+  /* Leaves room for the download button beside the registered mark. */
+  .logo-artwork {
+    width: 68%;
+  }
+
+  .logo-artwork-icon {
+    width: var(--site-logo-icon-size-mobile);
+    height: var(--site-logo-icon-size-mobile);
+  }
+
+  .logo-artwork-w-mark {
+    width: var(--site-logo-w-mark-width-mobile);
+  }
+
+  .code-snippet {
+    min-height: var(--site-mobile-panel-height);
+    padding: calc(var(--wowen-space-4) + var(--wowen-space-8) + var(--wowen-space-3)) var(--wowen-page-padding) var(--wowen-page-padding);
+  }
+
+  .favicon-grid {
+    grid-template-columns: repeat(var(--site-favicon-columns-mobile), minmax(0, 1fr));
+  }
+
+  .favicon-file-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .primary-color-grid,
+  .background-color-grid,
+  .semantic-color-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .icon-code-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .icon-library-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .icon-filter-shell {
+    width: 100%;
+  }
+
+  .icon-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .slogan-artwork {
+    min-height: var(--site-secondary-panel-height);
+  }
+
+  .icon-card-copy-label {
+    display: none;
+  }
+
+  .color-scale-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wowen-space-2);
+  }
+
+  .color-scale-swatches {
+    gap: var(--wowen-space-1);
+  }
+
+  .color-ratio-example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .color-ratio-example {
+    gap: var(--wowen-space-4);
+  }
+
+  .color-ratio-scale {
+    height: var(--site-mobile-panel-height);
+  }
+
+  .scale-guide-card {
+    padding: var(--wowen-space-6);
+  }
+
+  /* Next moves to its own line when both names do not fit beside each other. */
+  .page-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .pagination-next {
+    margin-left: auto;
+  }
+
+  .pagination-action {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    order: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,281 @@
+/* The frame around every page: header, sidebar, and content column. */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: var(--site-viewport-height);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: var(--site-z-dialog);
+  top: var(--wowen-space-2);
+  left: var(--wowen-space-2);
+  padding: var(--wowen-space-2) var(--wowen-space-3);
+  background: var(--wowen-surface-primary);
+  border-radius: var(--wowen-radius-small);
+  box-shadow: var(--wowen-shadow-button);
+  color: var(--wowen-text-primary);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--wowen-space-4)));
+  transition: transform var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.page-canvas {
+  min-height: var(--site-viewport-height);
+  overflow-x: clip;
+  background: var(--wowen-surface-secondary);
+}
+
+.site-frame {
+  width: min(100%, var(--wowen-page-width));
+  min-height: var(--site-viewport-height);
+  margin-inline: auto;
+}
+
+.topbar {
+  position: sticky;
+  z-index: var(--site-z-header);
+  top: 0;
+  width: 100%;
+  height: var(--site-header-height);
+}
+
+.topbar-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--wowen-sidebar-width) minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  background: var(--wowen-surface-secondary);
+  border-right: var(--wowen-border-width) solid var(--wowen-border);
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+  border-left: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.brand-link {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--wowen-space-4);
+  padding-left: calc(var(--site-header-brand-inset) - var(--wowen-border-width));
+  border-right: var(--wowen-border-width) solid var(--wowen-border);
+  color: var(--wowen-text-primary);
+  text-decoration: none;
+}
+
+.brand-link img {
+  width: auto;
+  height: var(--site-brand-icon);
+  flex: 0 0 auto;
+}
+
+[data-theme="dark"] .logo-on-light,
+html:not([data-theme="dark"]) .logo-on-dark {
+  display: none;
+}
+
+.brand-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--wowen-space-4);
+}
+
+.search-trigger {
+  display: flex;
+  width: var(--site-search-width);
+  height: var(--wowen-control-height-small);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--wowen-space-1-5) 0 var(--wowen-space-2);
+  background: transparent;
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-control);
+  cursor: pointer;
+  transition: background-color var(--wowen-duration-fast) var(--wowen-easing-standard), border-color var(--wowen-duration-fast) var(--wowen-easing-standard), color var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.search-trigger:hover {
+  background: var(--wowen-surface-tertiary);
+  border-color: var(--wowen-border-strong);
+  color: var(--wowen-text-primary);
+}
+
+.search-trigger kbd {
+  display: inline-flex;
+  min-width: var(--wowen-space-5);
+  min-height: var(--wowen-space-5);
+  height: var(--wowen-space-5);
+  align-items: center;
+  justify-content: center;
+  margin-left: var(--wowen-space-0-5);
+  padding-inline: var(--wowen-space-1);
+  background: var(--wowen-surface-primary);
+  border-radius: var(--wowen-radius-control);
+  box-shadow: var(--wowen-shadow-border);
+  color: var(--wowen-text-secondary);
+}
+
+.search-trigger-icon {
+  display: none;
+  width: var(--wowen-icon-size);
+  height: var(--wowen-icon-size);
+}
+
+.theme-switcher {
+  display: flex;
+  height: var(--wowen-control-height-small);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--wowen-radius-pill);
+  box-shadow: var(--wowen-shadow-border);
+  isolation: isolate;
+}
+
+.theme-switcher > span {
+  position: relative;
+  height: 100%;
+}
+
+.theme-label {
+  position: relative;
+  display: flex;
+  width: var(--wowen-control-height-small);
+  height: var(--wowen-control-height-small);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background: transparent;
+  border-radius: var(--wowen-radius-pill);
+  color: var(--wowen-text-tertiary);
+  cursor: pointer;
+  transition: background-color var(--wowen-duration-fast) var(--wowen-easing-standard), box-shadow var(--wowen-duration-fast) var(--wowen-easing-standard), color var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.theme-label:hover {
+  color: var(--wowen-text-primary);
+}
+
+.theme-input:checked + .theme-label {
+  background: var(--wowen-surface-primary);
+  box-shadow: var(--wowen-shadow-border-inset);
+  color: var(--wowen-text-primary);
+}
+
+.theme-input:focus-visible + .theme-label {
+  box-shadow: var(--wowen-shadow-focus);
+  color: var(--wowen-text-primary);
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: var(--wowen-sidebar-width) minmax(0, var(--wowen-content-width));
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: var(--site-header-height);
+  grid-column: 1;
+  grid-row: 1;
+  height: calc(var(--site-viewport-height) - var(--site-header-height));
+  overflow: hidden;
+  border-left: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.sidebar-nav {
+  height: 100%;
+  padding: var(--wowen-space-4) var(--site-sidebar-inset) var(--wowen-space-3-5);
+  overflow-y: auto;
+}
+
+.sidebar-group + .sidebar-group {
+  margin-top: var(--wowen-space-4);
+}
+
+.sidebar-heading {
+  display: flex;
+  height: var(--site-nav-row-height);
+  align-items: center;
+  gap: var(--wowen-space-2);
+  padding: var(--wowen-space-1-5) 0 var(--wowen-space-1-5) var(--wowen-space-1);
+  margin: 0 0 var(--wowen-space-0-5);
+}
+
+.sidebar-list {
+  position: relative;
+  width: calc(100% + var(--wowen-space-2));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar-list li:not(:last-child) {
+  margin-bottom: var(--wowen-space-0-5);
+}
+
+.sidebar-link {
+  display: flex;
+  height: var(--site-nav-row-height);
+  align-items: center;
+  gap: var(--wowen-space-2-5);
+  margin-left: calc(var(--wowen-space-2) * -1);
+  padding: var(--wowen-space-1-5) var(--wowen-space-3);
+  border-radius: var(--wowen-radius-small);
+  text-decoration: none;
+}
+
+.sidebar-link {
+  transition: background-color var(--wowen-duration-fast) var(--wowen-easing-standard), color var(--wowen-duration-fast) var(--wowen-easing-standard);
+}
+
+.sidebar-link:hover {
+  background: var(--wowen-surface-tertiary);
+  color: var(--wowen-text-primary);
+}
+
+.sidebar-link-active {
+  background: var(--wowen-border);
+  color: var(--wowen-text-primary);
+}
+
+.doc-content:focus {
+  outline: none;
+}
+
+.doc-content {
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: calc(var(--wowen-border-width) * -1);
+  background: transparent;
+  box-shadow: inset var(--wowen-border-width) 0 var(--wowen-border), inset calc(var(--wowen-border-width) * -1) 0 var(--wowen-border);
+}
+
+/*
+ * Keeps link targets and focused controls clear of the sticky header. This may not be scroll-padding on the
+ * page: focus inside the header would then count as hidden, and changing theme would scroll the page.
+ */
+.doc-content :is([id], a, button, input, select, textarea) {
+  scroll-margin-top: calc(var(--site-header-height) + var(--wowen-page-padding));
+}

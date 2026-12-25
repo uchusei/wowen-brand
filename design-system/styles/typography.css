@@ -1,0 +1,153 @@
+/*
+ * WOWEN typography primitives.
+ *
+ * This file is both used by the guideline site and exported as the reusable
+ * typography stylesheet for WOWEN applications. Keep component layout rules
+ * out of this file.
+ */
+
+.text-heading-72,
+.text-heading-64,
+.text-heading-56,
+.text-heading-48,
+.text-heading-40,
+.text-heading-32,
+.text-heading-24,
+.text-heading-20,
+.text-heading-16,
+.text-heading-14 {
+  color: var(--wowen-text-primary);
+  font-family: var(--wowen-font-sans);
+  font-style: normal;
+  letter-spacing: var(--wowen-letter-spacing-heading);
+}
+
+.text-heading-72,
+.text-heading-64,
+.text-heading-56,
+.text-heading-48,
+.text-heading-40,
+.text-heading-32,
+.text-heading-24,
+.text-heading-20,
+.text-heading-16 { font-weight: var(--wowen-font-weight-semibold); }
+
+.text-heading-72 { font-size: var(--wowen-font-size-72); line-height: var(--wowen-line-height-72); }
+.text-heading-64 { font-size: var(--wowen-font-size-64); line-height: var(--wowen-line-height-64); }
+.text-heading-56 { font-size: var(--wowen-font-size-56); line-height: var(--wowen-line-height-56); }
+.text-heading-48 { font-size: var(--wowen-font-size-48); line-height: var(--wowen-line-height-56); }
+.text-heading-40 { font-size: var(--wowen-font-size-40); line-height: var(--wowen-line-height-48); }
+.text-heading-32 { font-size: var(--wowen-font-size-32); line-height: var(--wowen-line-height-40); }
+.text-heading-24 { font-size: var(--wowen-font-size-24); line-height: var(--wowen-line-height-32); }
+.text-heading-20 { font-size: var(--wowen-font-size-20); line-height: var(--wowen-line-height-26); }
+.text-heading-16 { font-size: var(--wowen-font-size-16); line-height: var(--wowen-line-height-24); }
+.text-heading-14 { font-size: var(--wowen-font-size-14); font-weight: var(--wowen-font-weight-medium); line-height: var(--wowen-line-height-20); }
+
+.text-button-16,
+.text-button-14,
+.text-button-12 {
+  color: var(--wowen-text-primary);
+  font-family: var(--wowen-font-sans);
+  font-style: normal;
+  font-weight: var(--wowen-font-weight-medium);
+  letter-spacing: normal;
+}
+
+.text-button-16 { font-size: var(--wowen-font-size-16); line-height: var(--wowen-line-height-20); }
+.text-button-14 { font-size: var(--wowen-font-size-14); line-height: var(--wowen-line-height-20); }
+.text-button-12 { font-size: var(--wowen-font-size-12); line-height: var(--wowen-line-height-16); }
+
+.text-label-20,
+.text-label-18,
+.text-label-16,
+.text-label-14,
+.text-label-13,
+.text-label-12,
+.text-label-14-mono,
+.text-label-13-mono,
+.text-label-12-mono {
+  color: var(--wowen-text-primary);
+  font-family: var(--wowen-font-sans);
+  font-style: normal;
+  font-weight: var(--wowen-font-weight-regular);
+  letter-spacing: normal;
+}
+
+.text-label-20 { font-size: var(--wowen-font-size-20); line-height: var(--wowen-line-height-32); }
+.text-label-18 { font-size: var(--wowen-font-size-18); line-height: var(--wowen-line-height-20); }
+.text-label-16 { font-size: var(--wowen-font-size-16); line-height: var(--wowen-line-height-20); }
+.text-label-14,
+.text-label-14-mono { font-size: var(--wowen-font-size-14); line-height: var(--wowen-line-height-20); }
+.text-label-13,
+.text-label-13-mono { font-size: var(--wowen-font-size-13); }
+.text-label-13,
+.text-label-12,
+.text-label-12-mono { line-height: var(--wowen-line-height-16); }
+.text-label-13-mono { line-height: var(--wowen-line-height-20); }
+.text-label-12,
+.text-label-12-mono { font-size: var(--wowen-font-size-12); }
+.text-label-14-mono,
+.text-label-13-mono,
+.text-label-12-mono { font-family: var(--wowen-font-mono); }
+
+.text-copy-24,
+.text-copy-20,
+.text-copy-18,
+.text-copy-16,
+.text-copy-14,
+.text-copy-13,
+.text-copy-13-mono {
+  color: var(--wowen-text-secondary);
+  font-family: var(--wowen-font-sans);
+  font-style: normal;
+  font-weight: var(--wowen-font-weight-regular);
+  letter-spacing: normal;
+}
+
+.text-copy-24 { font-size: var(--wowen-font-size-24); line-height: var(--wowen-line-height-36); }
+.text-copy-20 { font-size: var(--wowen-font-size-20); line-height: var(--wowen-line-height-36); }
+.text-copy-18 { font-size: var(--wowen-font-size-18); line-height: var(--wowen-line-height-28); }
+.text-copy-16 { font-size: var(--wowen-font-size-16); line-height: var(--wowen-line-height-24); }
+.text-copy-14 { font-size: var(--wowen-font-size-14); line-height: var(--wowen-line-height-20); }
+.text-copy-13,
+.text-copy-13-mono { font-size: var(--wowen-font-size-13); line-height: var(--wowen-line-height-18); }
+.text-copy-13-mono { font-family: var(--wowen-font-mono); }
+
+/* Links inherit the surrounding type scale but keep one consistent interaction treatment. */
+.text-link,
+.text-link:visited {
+  color: var(--wowen-text-primary);
+  text-decoration-line: underline;
+  text-decoration-color: var(--wowen-border-strong);
+  text-decoration-thickness: var(--wowen-border-width);
+  text-underline-offset: 0.1875em;
+  text-decoration-skip-ink: auto;
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.text-link:focus-visible {
+  border-radius: var(--wowen-radius-control);
+  box-shadow: var(--wowen-shadow-control-focus);
+  outline: none;
+}
+
+/* Semantic color utilities are intentionally separate from type scale. */
+.text-color-primary { color: var(--wowen-text-primary); }
+.text-color-secondary { color: var(--wowen-text-secondary); }
+.text-color-tertiary { color: var(--wowen-text-tertiary); }
+
+/* Explicit modifiers keep typography readable from the element class list. */
+.text-font-sans { font-family: var(--wowen-font-sans); }
+.text-font-mono { font-family: var(--wowen-font-mono); }
+.text-weight-regular { font-weight: var(--wowen-font-weight-regular); }
+.text-weight-medium { font-weight: var(--wowen-font-weight-medium); }
+.text-weight-strong { font-weight: var(--wowen-font-weight-strong); }
+.text-weight-semibold { font-weight: var(--wowen-font-weight-semibold); }
+
+/* iOS zooms the page when a focused field is smaller than 16 px. */
+@media (pointer: coarse) {
+  :is(input, select, textarea):is(.text-label-14, .text-label-13, .text-label-12) { font-size: var(--wowen-font-size-16); }
+}

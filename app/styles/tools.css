@@ -1,0 +1,358 @@
+/* The builders for signatures, avatars, posts, and repository graphics. */
+.email-signature-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--wowen-border-width);
+  background: var(--wowen-border);
+  box-shadow: var(--wowen-shadow-border);
+}
+
+.signature-fields {
+  display: grid;
+  align-content: start;
+  gap: var(--wowen-space-4);
+  padding: var(--wowen-space-6);
+  background: var(--wowen-surface-primary);
+}
+
+.signature-preview-stage {
+  display: flex;
+  min-width: 0;
+  min-height: var(--site-signature-preview-height);
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--wowen-space-6);
+}
+
+.signature-preview {
+  max-width: 100%;
+}
+
+.signature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wowen-space-2);
+  margin-top: var(--wowen-space-8);
+}
+
+.signature-notice {
+  padding: var(--wowen-space-3);
+  margin: var(--wowen-space-3) 0 0;
+  border: var(--wowen-border-width) solid var(--wowen-border-strong);
+  border-radius: var(--wowen-radius-small);
+  overflow-wrap: anywhere;
+}
+
+.signature-copy-status {
+  margin: var(--wowen-space-3) 0 0;
+}
+
+.avatar-color-fieldset legend {
+  color: var(--wowen-text-primary);
+}
+
+.avatar-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--wowen-space-8);
+  align-items: center;
+}
+
+.avatar-controls,
+.avatar-result {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--wowen-space-6);
+}
+
+.avatar-controls h3,
+.avatar-controls p {
+  margin: 0;
+}
+
+.avatar-controls p {
+  margin-top: var(--wowen-space-2);
+}
+
+.avatar-color-fieldset {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.avatar-palette-groups {
+  display: grid;
+  gap: var(--wowen-space-5);
+  margin-top: var(--wowen-space-3);
+}
+
+.avatar-palette-group {
+  display: grid;
+  gap: var(--wowen-space-3);
+}
+
+.avatar-color-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--site-avatar-swatch-column), 1fr));
+  gap: var(--wowen-space-3);
+  align-items: center;
+}
+
+.avatar-color-option {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--wowen-space-1);
+  cursor: pointer;
+}
+
+.avatar-color-swatch {
+  display: block;
+  width: var(--wowen-control-height-small);
+  height: var(--wowen-control-height-small);
+  background: var(--swatch-color);
+  border-radius: var(--wowen-radius-pill);
+  box-shadow: var(--wowen-shadow-border);
+}
+
+.avatar-color-option input:checked + .avatar-color-swatch {
+  box-shadow: var(--wowen-shadow-focus);
+}
+
+.avatar-color-option:has(input:focus-visible) .avatar-color-token {
+  text-decoration: underline;
+}
+
+.tool-status {
+  margin: 0;
+}
+
+.tool-status:empty {
+  display: none;
+}
+
+.avatar-result {
+  align-items: center;
+}
+
+.avatar-preview {
+  position: relative;
+  width: min(100%, var(--site-avatar-preview-size));
+  aspect-ratio: 1;
+  border-radius: var(--wowen-radius-pill);
+}
+
+/*
+ * A mask cuts the color and the portrait together. Rounded corners would cut them one at a time, and the color
+ * would show as a thin border around the portrait.
+ */
+.avatar-circle {
+  position: absolute;
+  inset: 0;
+  background: var(--swatch-color);
+  mask-image: radial-gradient(circle closest-side, var(--wowen-black) calc(100% - var(--wowen-border-width)), transparent);
+}
+
+.avatar-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.avatar-preview img[data-fit="cover"] {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.avatar-builder[data-dragging="true"] .avatar-preview {
+  box-shadow: var(--wowen-shadow-focus);
+}
+
+.avatar-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--wowen-space-2);
+}
+
+.component-fieldset {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-dialog);
+}
+
+.component-fieldset-header,
+.component-fieldset-footer {
+  display: flex;
+  min-height: var(--site-dialog-header-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wowen-space-4);
+  padding: var(--wowen-space-4) var(--wowen-space-5);
+}
+
+.component-fieldset-header {
+  border-bottom: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.component-fieldset-header h3,
+.component-fieldset-header p,
+.component-fieldset-footer p {
+  margin: 0;
+}
+
+.component-fieldset-body {
+  display: grid;
+}
+
+.form-section {
+  display: grid;
+  gap: var(--wowen-space-4);
+  padding: var(--wowen-space-6);
+}
+
+.form-section + .form-section {
+  border-top: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.form-section fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.form-section legend {
+  margin-bottom: var(--wowen-space-4);
+}
+
+.form-section-fields {
+  display: grid;
+  gap: var(--wowen-space-4);
+}
+
+.segmented-control {
+  display: grid;
+  padding: var(--wowen-space-0-5);
+  background: var(--wowen-surface-tertiary);
+  border: var(--wowen-border-width) solid var(--wowen-border);
+  border-radius: var(--wowen-radius-small);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+}
+
+.segmented-control label {
+  position: relative;
+  min-width: 0;
+}
+
+.segmented-control span {
+  display: flex;
+  min-height: var(--wowen-control-height-small);
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--wowen-space-2);
+  border-radius: var(--wowen-radius-control);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.segmented-control input:checked + span {
+  background: var(--wowen-text-primary);
+  color: var(--wowen-surface-primary);
+}
+
+.segmented-control input:focus-visible + span {
+  outline: var(--wowen-border-width) solid var(--wowen-focus);
+  outline-offset: var(--wowen-space-0-5);
+}
+
+.artwork-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--wowen-space-4);
+  align-items: start;
+}
+
+/* The result stays in view while a long form is filled in. */
+.artwork-result {
+  position: sticky;
+  top: calc(var(--site-header-height) + var(--wowen-space-4));
+}
+
+.artwork-result .component-fieldset-header > div {
+  display: grid;
+  gap: var(--wowen-space-0-5);
+}
+
+.artwork-uploads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--site-artwork-upload-column), 1fr));
+  gap: var(--wowen-space-2);
+}
+
+.artwork-preview {
+  display: flex;
+  min-height: var(--site-artwork-preview-min-height);
+  align-items: center;
+  justify-content: center;
+  padding: var(--wowen-space-6);
+  background: var(--wowen-surface-tertiary);
+}
+
+.artwork-preview img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--site-artwork-preview-max-height);
+}
+
+.artwork-downloads {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  border-top: var(--wowen-border-width) solid var(--wowen-border);
+}
+
+.artwork-downloads .tool-status {
+  width: 100%;
+}
+
+.format-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--wowen-space-6);
+}
+
+.format-example {
+  text-align: center;
+}
+
+/* Every shape is drawn to the same scale as the largest format. */
+.format-shape {
+  display: grid;
+  margin-bottom: var(--wowen-space-3);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.format-shape span {
+  background: var(--wowen-surface-primary);
+  border: var(--wowen-border-width) solid var(--wowen-border-strong);
+}
+
+.format-shape[data-format="square"] span { width: 56.25%; aspect-ratio: 1080 / 1080; }
+.format-shape[data-format="portrait"] span { width: 56.25%; aspect-ratio: 1080 / 1350; }
+.format-shape[data-format="vertical"] span { width: 56.25%; aspect-ratio: 1080 / 1920; }
+.format-shape[data-format="landscape"] span { width: 62.5%; aspect-ratio: 1200 / 627; }
+.format-shape[data-format="widescreen"] span { width: 100%; aspect-ratio: 1920 / 1080; }
+.format-shape[data-format="profile-cover"] span { width: 82.5%; aspect-ratio: 1584 / 396; }
+.format-shape[data-format="page-cover"] span { width: 58.75%; aspect-ratio: 1128 / 191; }

@@ -1,0 +1,24 @@
+/* Geist Sans and Geist Mono. build.mjs copies the files from the geist package. */
+@font-face {
+  font-family: "Geist";
+  src: url("../dist/fonts/geist.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../dist/fonts/geist-mono.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+/* Arial with the proportions of Geist, so that the text does not move when the font has loaded. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  ascent-override: 94.56%;
+  descent-override: 27.76%;
+  line-gap-override: 0%;
+  size-adjust: 106.28%;
+}
