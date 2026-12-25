@@ -22,7 +22,7 @@ export function ImageryPage() {
       <ComponentSection
         id="photo-editor"
         title="Photo editor"
-        description="Upload a photo to give it the WOWEN image style, then download it. Text and logotypes are placed on top of the grain and stay sharp. Avatars have no grain."
+        description="Upload a photo to give it the WOWEN image style, then download it in the size you need: 1920 × 1080 for articles and wide surfaces, 1280 × 1280 for square ones. Text and logotypes are placed on top of the grain and stay sharp. Avatars have no grain."
       >
         <PhotoEditor />
       </ComponentSection>

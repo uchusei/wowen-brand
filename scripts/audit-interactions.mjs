@@ -627,7 +627,7 @@ const checks = {
       const set = (label, isOn) => page.getByLabel(label, { exact: true }).setChecked(isOn, { force: true });
       const space = { left: 10, top: 10, width: 80, height: 80 };
       const styled = await save("Download photo");
-      assert.equal(styled.name, "wowen-photo.jpg");
+      assert.equal(styled.name, "wowen-photo-1280x1280.jpg");
       const grainy = await read(styled.file, space);
       assert.ok(grainy.deviation > 12 && grainy.mean > 38 && grainy.mean < 55, `grain on a soft black: ${JSON.stringify(grainy)}`);
       await set("Grain", false);
@@ -636,13 +636,22 @@ const checks = {
       await set("Contrast", false);
       assert.ok((await read((await save("Download photo")).file, space)).mean < 12, "the photo as it was");
 
+      await page.getByRole("radio", { name: "1920 × 1080" }).check({ force: true });
+      const wide = await save("Download photo");
+      assert.equal(wide.name, "wowen-photo-1920x1080.jpg");
+      const { height, width } = await sharp(wide.file).metadata();
+      assert.deepEqual([width, height], [1920, 1080]);
+      await page.getByRole("radio", { name: "1280 × 1280" }).check({ force: true });
+
       await set("Grain", true);
+      await page.getByRole("button", { name: "Download photo" }).and(page.locator(":enabled")).waitFor();
+      const preview = await page.locator(".artwork-preview img").getAttribute("src");
       const cutOut = await sharp({ create: { width: 200, height: 200, channels: 4, background: "#00000000" } })
         .composite([{ input: { create: { width: 100, height: 100, channels: 4, background: "#808080" } }, left: 50, top: 50 }]).png().toBuffer();
       await page.locator('input[type="file"]').setInputFiles({ name: "cut-out.png", mimeType: "image/png", buffer: cutOut });
-      await page.getByText("200 × 200").waitFor();
+      await page.waitForFunction((before) => document.querySelector(".artwork-preview img").src !== before, preview);
       const png = await save("Download photo");
-      assert.equal(png.name, "wowen-photo.png");
+      assert.equal(png.name, "wowen-photo-1280x1280.png");
       assert.equal((await sharp(png.file).ensureAlpha().raw().toBuffer())[3], 0, "a cut-out stays see-through");
       await page.locator('input[type="file"]').setInputFiles(brokenImage);
       await page.getByText("That image could not be read").waitFor();
