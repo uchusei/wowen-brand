@@ -9,7 +9,7 @@ type NavigationGroup = {
   items: readonly NavigationItem[];
 };
 
-export const homeHref = "/logotypes/";
+export const homeHref = "/";
 
 /** Single source for the sidebar, mobile menu, search index, pagination, and sitemap. */
 export const navigationGroups: readonly NavigationGroup[] = [
@@ -234,8 +234,8 @@ export function adjacentPages(href: string) {
   return { previous: publishedPages[index - 1], next: publishedPages[index + 1] };
 }
 
-/** Maps a pathname to its navigation entry. The root renders the Logotypes page. */
+/** Maps a pathname to its navigation entry. The root renders the first page, Introduction. */
 export function navigationHref(pathname: string) {
-  if (pathname === "/") return homeHref;
+  if (pathname === homeHref) return publishedPages[0].href;
   return pathname.endsWith("/") ? pathname : `${pathname}/`;
 }

@@ -80,6 +80,16 @@ const checks = {
     assert.equal(await page.getByRole("button", { name: "Open menu" }).isVisible(), true);
   }),
 
+  "the start page and the brand link show the Introduction": () => withPage({ path: "/colors/" }, async (page) => {
+    await page.locator(".brand-link").click();
+    await page.getByRole("heading", { level: 1, name: "Introduction" }).waitFor();
+    assert.equal(new URL(page.url()).pathname, "/");
+    assert.equal(await page.locator('.sidebar-link[aria-current="page"]').textContent(), "Introduction");
+    await page.reload();
+    assert.equal(await page.locator("h1").textContent(), "Introduction");
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `${siteUrl}/introduction/`);
+  }),
+
   "search works from the keyboard": () => withPage({ path: "/logotypes/" }, async (page) => {
     await page.getByRole("button", { name: "Search WOWEN" }).focus();
     await page.keyboard.press("ControlOrMeta+k");

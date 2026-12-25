@@ -40,24 +40,24 @@ export function signatureHtml(details: SignatureDetails, imageSource: string) {
   const phoneHref = telephoneHref(details.phone);
   const website = escapeHtml(details.website.trim());
   const siteHref = escapeHtml(websiteHref(details.website));
-  const contactStyle = `padding:0 0 3px 0;color:${textColor};font-size:14px;font-weight:400;letter-spacing:0;line-height:21px;`;
+  const contactStyle = `padding:0 0 3px 0;color:${textColor};font-size:12px;font-weight:400;letter-spacing:0;line-height:18px;`;
   const linkStyle = `color:${textColor};text-decoration:none;`;
   const contactRows = [
     email ? `<tr><td data-signature-field="email" style="${contactStyle}"><a href="mailto:${email}" style="${linkStyle}">${email}</a></td></tr>` : "",
     phone ? `<tr><td data-signature-field="phone" style="${contactStyle}"><a href="tel:${phoneHref}" style="${linkStyle}">${phone}</a></td></tr>` : "",
-    website ? `<tr><td data-signature-field="website" style="padding:0;color:${textColor};font-size:14px;font-weight:400;letter-spacing:0;line-height:21px;"><a href="${siteHref}" style="${linkStyle}">${website}</a></td></tr>` : "",
+    website ? `<tr><td data-signature-field="website" style="padding:0;color:${textColor};font-size:12px;font-weight:400;letter-spacing:0;line-height:18px;"><a href="${siteHref}" style="${linkStyle}">${website}</a></td></tr>` : "",
   ].filter(Boolean).join("");
 
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;color:${textColor};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <tr>
     <td style="padding:0 0 18px 0;">
-      <img src="${imageSource}" alt="WOWEN" width="174" style="display:block;width:174px;height:auto;border:0;outline:none;text-decoration:none;" />
+      <img src="${imageSource}" alt="WOWEN" width="144" style="display:block;width:144px;height:auto;border:0;outline:none;text-decoration:none;" />
     </td>
   </tr>
   <tr>
-    <td data-signature-field="name" style="padding:0;color:${textColor};font-size:15px;font-weight:600;letter-spacing:0;line-height:20px;">${name || "Your name"}</td>
+    <td data-signature-field="name" style="padding:0;color:${textColor};font-size:12px;font-weight:600;letter-spacing:0;line-height:18px;">${name || "Your name"}</td>
   </tr>
-  ${role ? `<tr><td data-signature-field="role" style="padding:2px 0 0 0;color:${textColor};font-size:14px;font-weight:500;letter-spacing:0;line-height:20px;">${role}</td></tr>` : ""}
+  ${role ? `<tr><td data-signature-field="role" style="padding:2px 0 0 0;color:${textColor};font-size:12px;font-weight:500;letter-spacing:0;line-height:18px;">${role}</td></tr>` : ""}
   <tr><td height="16" style="height:16px;font-size:0;line-height:0;">&nbsp;</td></tr>
   ${contactRows}
 </table>`;

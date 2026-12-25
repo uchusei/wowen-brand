@@ -54,6 +54,7 @@ try {
           source: image.getAttribute("src"),
           complete: image.complete,
           width: image.naturalWidth,
+          shownWidth: image.width,
           alt: image.alt,
         } : null,
         previewText: document.querySelector(".signature-preview")?.textContent?.replace(/\s+/g, " ").trim() ?? null,
@@ -89,6 +90,7 @@ try {
       result.image?.source !== "/downloads/wowen-email-signature.png" ||
       !result.image.complete ||
       result.image.width !== 696 ||
+      result.image.shownWidth !== 144 ||
       result.image.alt !== "WOWEN" ||
       !result.previewText?.includes("Emma Hager") ||
       !result.previewText.includes("WOWEN") ||
@@ -99,10 +101,10 @@ try {
       throw new Error(`${viewport.name}: signature builder or PNG preview is incomplete: ${JSON.stringify(result)}`);
     }
     const expectedTypography = {
-      name: { color: "rgb(23, 23, 23)", fontSize: "15px", fontWeight: "600", lineHeight: "20px" },
-      role: { color: "rgb(23, 23, 23)", fontSize: "14px", fontWeight: "500", lineHeight: "20px" },
-      email: { color: "rgb(23, 23, 23)", fontSize: "14px", fontWeight: "400", lineHeight: "21px" },
-      website: { color: "rgb(23, 23, 23)", fontSize: "14px", fontWeight: "400", lineHeight: "21px" },
+      name: { color: "rgb(23, 23, 23)", fontSize: "12px", fontWeight: "600", lineHeight: "18px" },
+      role: { color: "rgb(23, 23, 23)", fontSize: "12px", fontWeight: "500", lineHeight: "18px" },
+      email: { color: "rgb(23, 23, 23)", fontSize: "12px", fontWeight: "400", lineHeight: "18px" },
+      website: { color: "rgb(23, 23, 23)", fontSize: "12px", fontWeight: "400", lineHeight: "18px" },
     };
     if (JSON.stringify(result.previewTypography) !== JSON.stringify(expectedTypography)) {
       throw new Error(`${viewport.name}: signature typography is not readable WOWEN Black: ${JSON.stringify(result.previewTypography)}`);

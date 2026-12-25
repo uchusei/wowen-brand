@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { LogotypesPage } from "@/components/logotypes-page";
-import { homeHref } from "@/lib/navigation";
-import { pageMetadata } from "@/lib/page-metadata";
 import { siteName } from "@/lib/site";
+import IntroductionRoute, { metadata as introductionMetadata } from "./introduction/page";
 
+/** The start page is the Introduction, so its canonical address stays /introduction/. */
 export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "Logotypes",
-    description: "Official WOWEN logotypes, favicon files, implementation examples, and usage guidance.",
-    path: homeHref,
-  }),
+  ...introductionMetadata,
   title: { absolute: siteName },
 };
 
-export default function HomePage() {
-  return <LogotypesPage />;
-}
+export default IntroductionRoute;

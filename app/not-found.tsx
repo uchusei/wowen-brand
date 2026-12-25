@@ -18,7 +18,7 @@ export default function NotFound() {
       action={(
         <div className="download-row">
           <Button as={Link} href={homeHref}>
-            Go to Logotypes<ArrowRight />
+            Go to the start page<ArrowRight />
           </Button>
         </div>
       )}
