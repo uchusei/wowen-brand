@@ -1,6 +1,6 @@
 {
   "name": "@wowen/design-system",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "WOWEN styles, fonts, icons, and React components.",
   "license": "UNLICENSED",
   "private": true,

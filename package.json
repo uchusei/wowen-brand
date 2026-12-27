@@ -27,7 +27,7 @@
     "check": "npm run build && npm run lint && npm run typecheck && npm run audit:performance && npm run audit:package && npm run audit:browser"
   },
   "dependencies": {
-    "@wowen/design-system": "0.1.0",
+    "@wowen/design-system": "0.1.1",
     "next": "16.5.3",
     "opentype.js": "2.0.2",
     "react": "19.3.1",

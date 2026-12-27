@@ -7,13 +7,13 @@ applications cannot drift apart.
 ## Use the design system in an application
 
 ```bash
-npm install https://brand.wowen.se/downloads/wowen-design-system-0.1.0.tgz
+npm install https://brand.wowen.se/downloads/wowen-design-system-0.1.1.tgz
 ```
 
 Until the site is online, install the same file from this folder:
 
 ```bash
-npm install "/path/to/WOWEN Brand Guidelines/public/downloads/wowen-design-system-0.1.0.tgz"
+npm install "/path/to/WOWEN Brand Guidelines/public/downloads/wowen-design-system-0.1.1.tgz"
 ```
 
 See the Introduction page or `design-system/README.md` for what to import.

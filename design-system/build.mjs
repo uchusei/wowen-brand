@@ -70,6 +70,7 @@ await promisify(execFile)(process.execPath, [require.resolve("typescript/bin/tsc
 const geist = packageFolder("geist", "geist/font/sans");
 const fonts = join(geist, "dist", "fonts");
 await copyFile(join(fonts, "geist-sans", "Geist-Variable.woff2"), join(dist, "fonts", "geist.woff2"));
+await copyFile(join(fonts, "geist-sans", "Geist-Italic[wght].woff2"), join(dist, "fonts", "geist-italic.woff2"));
 await copyFile(join(fonts, "geist-mono", "GeistMono-Variable.woff2"), join(dist, "fonts", "geist-mono.woff2"));
 await copyFile(join(geist, "LICENSE.txt"), join(dist, "fonts", "LICENSE.txt"));
 await copyFile(join(packageFolder("geist-icons"), "licence"), join(dist, "icons", "LICENSE.txt"));

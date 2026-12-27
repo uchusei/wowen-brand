@@ -6,7 +6,7 @@ https://brand.wowen.se use this package and show every component.
 ## Install
 
 ```bash
-npm install https://brand.wowen.se/downloads/wowen-design-system-0.1.0.tgz
+npm install https://brand.wowen.se/downloads/wowen-design-system-0.1.1.tgz
 ```
 
 ## Use
