@@ -56,6 +56,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Counts visits in Vercel Web Analytics, without cookies. The script only exists on Vercel. */}
+        {process.env.VERCEL && <script defer src="/_vercel/insights/script.js" />}
       </head>
       <body className="text-copy-16"><DocsShell>{children}</DocsShell></body>
     </html>
