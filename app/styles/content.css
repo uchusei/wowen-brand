@@ -165,6 +165,11 @@
   box-shadow: 0 0 0 var(--wowen-border-width) var(--wowen-code-border);
 }
 
+/* A single line is not a panel. The box follows the text. */
+.code-snippet:has(.code-line:only-child) {
+  min-height: 0;
+}
+
 .code-snippet pre {
   width: 100%;
   min-width: 0;
